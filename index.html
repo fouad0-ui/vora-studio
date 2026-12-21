@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>VORA Studio | Digital Presence, Designed to Impress.</title>
+<style>
+:root {
+  --bg:#101014;
+  --surface:#19191f;
+  --text:#f5f3f0;
+  --muted:#a5a3aa;
+  --accent:#c6a779;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.7;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#101014ed;border-bottom:1px solid #ffffff12;
+  padding:18px 7%;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+select{
+  background:var(--surface);color:white;border:1px solid #444;
+  padding:9px;border-radius:6px;
+}
+section{padding:90px 8%;scroll-margin-top:80px}
+.hero{
+  min-height:570px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  background:radial-gradient(ellipse at center,#29241e 0%,#101014 65%);
+}
+.eyebrow{color:var(--accent);letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.2;margin:20px 0}
+h2{font-size:34px;margin-bottom:15px}
+p{color:var(--muted)}
+.hero p{max-width:650px;font-size:18px}
+.btn{
+ display:inline-block;margin-top:28px;padding:13px 28px;
+ background:var(--accent);color:#101014;text-decoration:none;
+ font-weight:bold;border-radius:4px;
+}
+.section-intro{margin-bottom:35px;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+ background:var(--surface);padding:28px;border:1px solid #ffffff12;
+ border-radius:9px;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{margin-bottom:12px;color:var(--accent)}
+.number{font-size:30px;color:var(--accent);margin-bottom:12px}
+.demo{border:1px solid #ffffff20;min-height:180px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#29241e,#20202a);
+ color:var(--accent);font-size:22px;margin-bottom:15px}
+.tag{font-size:12px;color:var(--accent);margin-top:12px}
+form{max-width:600px;display:grid;gap:14px;margin-top:25px}
+input,textarea{
+ width:100%;padding:13px;background:var(--surface);
+ border:1px solid #444;border-radius:5px;color:white;
+ font:inherit;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ padding:13px;background:var(--accent);color:#101014;
+ border:0;border-radius:5px;font-weight:bold;cursor:pointer;
+}
+footer{
+ padding:35px 8%;border-top:1px solid #ffffff15;
+ text-align:center;
+}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center;gap:13px}
+ section{padding:65px 6%}
+ h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VORA<span>.</span></div>
+  <nav>
+    <a href="#home" data-i="home">الرئيسية</a>
+    <a href="#services" data-i="services">خدماتنا</a>
+    <a href="#work" data-i="work">أعمالنا</a>
+    <a href="#reviews" data-i="reviews">التقييمات</a>
+    <a href="#contact" data-i="contact">تواصل معنا</a>
+  </nav>
+  <select id="language" aria-label="Language">
+    <option value="ar">العربية</option>
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">VORA STUDIO</div>
+  <h1 data-i="headline">حضورك الرقمي،<br>مصمم ليترك انطباعاً.</h1>
+  <p data-i="subtitle">نصمم تجارب رقمية احترافية تساعد علامتك التجارية على الظهور بصورة مميزة وبناء الثقة مع عملائك.</p>
+  <a class="btn" href="#services" data-i="discover">اكتشف خدماتنا</a>
+</section>
+
+<section id="services">
+  <div class="section-intro">
+    <div class="eyebrow">WHAT WE DO</div>
+    <h2 data-i="servicesTitle">خدماتنا</h2>
+    <p data-i="servicesDesc">حلول رقمية مصممة لتطوير حضور أعمالك.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="number">01</div>
+      <h3 data-i="s1">تصميم المواقع</h3>
+      <p data-i="sd1">مواقع احترافية ومتجاوبة تعكس هوية نشاطك التجاري.</p>
+    </article>
+    <article class="card">
+      <div class="number">02</div>
+      <h3 data-i="s2">الحضور الرقمي</h3>
+      <p data-i="sd2">تحسين طريقة تقديم علامتك التجارية عبر الإنترنت.</p>
+    </article>
+    <article class="card">
+      <div class="number">03</div>
+      <h3 data-i="s3">تجربة المستخدم</h3>
+      <p data-i="sd3">واجهات واضحة وسهلة الاستخدام على مختلف الأجهزة.</p>
+    </article>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-intro">
+    <div class="eyebrow">OUR PORTFOLIO</div>
+    <h2 data-i="workTitle">أعمالنا</h2>
+    <p data-i="workDesc">نماذج توضح أسلوبنا في التصميم والتنفيذ.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="demo">PROJECT 01</div>
+      <h3 data-i="demo1">نموذج موقع تجاري</h3>
+      <p data-i="demoDesc">تصميم تجريبي لعرض الإمكانيات.</p>
+      <div class="tag" data-i="experimental">مشروع تجريبي</div>
+    </article>
+    <article class="card">
+      <div class="demo">PROJECT 02</div>
+      <h3 data-i="demo2">نموذج صفحة خدمات</h3>
+      <p data-i="demoDesc2">تصميم تجريبي لعرض الإمكانيات.</p>
+      <div class="tag" data-i="experimental">مشروع تجريبي</div>
+    </article>
+  </div>
+  <div style="margin-top:35px">
+    <h3 data-i="realTitle">الأعمال المعتمدة</h3>
+    <p data-i="realDesc">ستظهر هنا المشاريع الحقيقية بعد اعتمادها.</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="section-intro">
+    <div class="eyebrow">CLIENT FEEDBACK</div>
+    <h2 data-i="reviewsTitle">آراء العملاء</h2>
+    <p data-i="reviewsDesc">نقدّر ثقة عملائنا ومشاركتهم تجاربهم.</p>
+  </div>
+  <div class="card">
+    <h3 data-i="shareTitle">شاركنا تجربتك</h3>
+    <p data-i="shareDesc">يمكنك تقديم شهادتك بلغتك الأصلية.</p>
+    <form id="reviewForm">
+      <input id="clientName" required placeholder="الاسم">
+      <select id="reviewLanguage">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+      <select id="rating">
+        <option value="5">★★★★★ - 5/5</option>
+        <option value="4">★★★★ - 4/5</option>
+        <option value="3">★★★ - 3/5</option>
+        <option value="2">★★ - 2/5</option>
+        <option value="1">★ - 1/5</option>
+      </select>
+      <textarea id="reviewText" required placeholder="اكتب شهادتك هنا"></textarea>
+      <button type="submit" data-i="submit">إرسال الشهادة</button>
+    </form>
+    <p id="reviewMessage" style="margin-top:15px" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="eyebrow">GET IN TOUCH</div>
+  <h2 data-i="contactTitle">لنعمل معاً</h2>
+  <p data-i="contactDesc">هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟</p>
+  <a class="btn" href="https://www.instagram.com/vora.studio_11/" target="_blank" rel="noopener">Instagram @vora.studio_11</a>
+</section>
+</main>
+
+<footer>
+  <div class="logo">VORA<span>.</span></div>
+  <p>Digital Presence, Designed to Impress.</p>
+  <p>© <span id="year"></span> VORA Studio</p>
+</footer>
+
+<script>
+const translations = {
+ar:{
+home:"الرئيسية",services:"خدماتنا",work:"أعمالنا",reviews:"التقييمات",contact:"تواصل معنا",
+headline:"حضورك الرقمي،<br>مصمم ليترك انطباعاً.",
+subtitle:"نصمم تجارب رقمية احترافية تساعد علامتك التجارية على الظهور بصورة مميزة وبناء الثقة مع عملائك.",
+discover:"اكتشف خدماتنا",servicesTitle:"خدماتنا",servicesDesc:"حلول رقمية مصممة لتطوير حضور أعمالك.",
+s1:"تصميم المواقع",sd1:"مواقع احترافية ومتجاوبة تعكس هوية نشاطك التجاري.",
+s2:"الحضور الرقمي",sd2:"تحسين طريقة تقديم علامتك التجارية عبر الإنترنت.",
+s3:"تجربة المستخدم",sd3:"واجهات واضحة وسهلة الاستخدام على مختلف الأجهزة.",
+workTitle:"أعمالنا",workDesc:"نماذج توضح أسلوبنا في التصميم والتنفيذ.",
+demo1:"نموذج موقع تجاري",demo2:"نموذج صفحة خدمات",
+demoDesc:"تصميم تجريبي لعرض الإمكانيات.",demoDesc2:"تصميم تجريبي لعرض الإمكانيات.",
+experimental:"مشروع تجريبي",realTitle:"الأعمال المعتمدة",realDesc:"ستظهر هنا المشاريع الحقيقية بعد اعتمادها.",
+reviewsTitle:"آراء العملاء",reviewsDesc:"نقدّر ثقة عملائنا ومشاركتهم تجاربهم.",
+shareTitle:"شاركنا تجربتك",shareDesc:"يمكنك تقديم شهادتك بلغتك الأصلية.",
+submit:"إرسال الشهادة",contactTitle:"لنعمل معاً",contactDesc:"هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟"
+},
+fr:{
+home:"Accueil",services:"Services",work:"Réalisations",reviews:"Avis",contact:"Contact",
+headline:"Votre présence numérique,<br>conçue pour impressionner.",
+subtitle:"Nous créons des expériences numériques professionnelles pour valoriser votre marque et renforcer la confiance de vos clients.",
+discover:"Découvrir nos services",servicesTitle:"Nos services",servicesDesc:"Des solutions numériques pour développer votre activité.",
+s1:"Création de sites web",sd1:"Des sites professionnels et adaptés à tous les écrans.",
+s2:"Présence numérique",sd2:"Améliorez la présentation de votre marque en ligne.",
+s3:"Expérience utilisateur",sd3:"Des interfaces simples et intuitives.",
+workTitle:"Nos réalisations",workDesc:"Découvrez notre approche du design.",
+demo1:"Site commercial",demo2:"Page de services",
+demoDesc:"Projet de démonstration.",demoDesc2:"Projet de démonstration.",
+experimental:"Projet expérimental",realTitle:"Projets validés",realDesc:"Les projets réels apparaîtront ici.",
+reviewsTitle:"Avis clients",reviewsDesc:"La confiance de nos clients compte.",
+shareTitle:"Partagez votre expérience",shareDesc:"Rédigez votre avis dans votre langue.",
+submit:"Envoyer l'avis",contactTitle:"Travaillons ensemble",contactDesc:"Vous souhaitez développer votre présence en ligne ?"
+},
+en:{
+home:"Home",services:"Services",work:"Portfolio",reviews:"Reviews",contact:"Contact",
+headline:"Digital Presence,<br>Designed to Impress.",
+subtitle:"We create professional digital experiences that elevate your brand and build trust with your customers.",
+discover:"Explore our services",servicesTitle:"Our Services",servicesDesc:"Digital solutions designed to grow your business.",
+s1:"Website Design",sd1:"Professional responsive websites for your business.",
+s2:"Digital Presence",sd2:"Improve how your brand appears online.",
+s3:"User Experience",sd3:"Clear and easy-to-use interfaces.",
+workTitle:"Our Portfolio",workDesc:"Discover our approach to design.",
+demo1:"Business Website",demo2:"Services Page",
+demoDesc:"Demonstration project.",demoDesc2:"Demonstration project.",
+experimental:"Experimental project",realTitle:"Approved Projects",realDesc:"Real projects will appear here.",
+reviewsTitle:"Client Reviews",reviewsDesc:"We value our clients' trust and feedback.",
+shareTitle:"Share Your Experience",shareDesc:"Submit your review in your original language.",
+submit:"Submit Review",contactTitle:"Let's Work Together",contactDesc:"Ready to improve your digital presence?"
+}
+};
+
+function setLanguage(lang){
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(el=>{
+const value=t[el.dataset.i];
+if(value) el.innerHTML=value;
+});
+document.getElementById("clientName").placeholder=
+lang==="ar"?"الاسم":lang==="fr"?"Nom":"Name";
+document.getElementById("reviewText").placeholder=
+lang==="ar"?"اكتب شهادتك هنا":lang==="fr"?"Votre témoignage":"Write your review";
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+e.preventDefault();
+const lang=document.getElementById("language").value;
+document.getElementById("reviewMessage").textContent=
+lang==="ar"?"هذه نسخة أولية من النموذج. سيتم تفعيل استقبال الشهادات وحفظها بأمان بعد ربط قاعدة البيانات.":
+lang==="fr"?"Version de démonstration. La réception sécurisée sera activée après connexion à la base de données.":
+"Demo form. Secure review submission will be enabled after database integration.";
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage("ar");
+</script>
+</body>
+</html>
