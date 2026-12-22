@@ -33,9 +33,10 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
   <section id="dashboard" class="hidden">
     <div class="panel top"><div><h1 data-i="dashboardTitle">إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><div class="row"><select id="adminLanguage" aria-label="لغة لوحة التحكم" style="width:auto"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button id="logoutBtn" class="secondary" data-i="logout">تسجيل الخروج</button></div></div>
     <div class="panel tabs">
-  <button class="active" data-tab="analytics" data-i="analyticsTab">الإحصائيات</button>
+  <button class="active" id="analyticsTabBtn" class="active" data-tab="analytics" data-i="analyticsTab">الإحصائيات</button>
   <button data-tab="reviews" data-i="reviewsTab">التقييمات</button>
-  <button data-tab="settings" data-i="settingsTab">إعدادات الموقع</button>
+  <button id="settingsTabBtn" data-tab="settings" data-i="settingsTab">إعدادات الموقع</button>
+  <button id="teamTabBtn" class="hidden" data-tab="team" data-i="teamTab">إدارة المسؤولين</button>
 </div>
 <section id="tab-analytics" class="panel">
   <div class="row"><div><h2 data-i="analyticsTitle">إحصائيات الزيارات</h2><p class="muted small" data-i="analyticsNote">الأرقام تبدأ بالظهور بعد تفعيل التتبع على الموقع المنشور.</p></div><button id="refreshAnalytics" class="secondary" data-i="refresh">تحديث</button></div>
@@ -62,6 +63,19 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
       <div class="actions"><button id="saveSettings">حفظ الإعدادات</button></div>
       <p id="settingsStatus" class="status" role="status"></p>
     </section>
+    <section id="tab-team" class="panel hidden">
+  <h2 data-i="teamTitle">إدارة المسؤولين</h2>
+  <p class="muted small" data-i="teamNote">أرسل دعوة بالبريد الإلكتروني وحدد صلاحية المسؤول أو المحرر.</p>
+  <form id="inviteForm">
+    <label for="inviteEmail" data-i="inviteEmailLabel">البريد الإلكتروني للشخص المدعو</label>
+    <input id="inviteEmail" type="email" required autocomplete="email" placeholder="name@example.com">
+    <label for="inviteRole" data-i="inviteRoleLabel">الصلاحية</label>
+    <select id="inviteRole"><option value="admin">مسؤول</option><option value="editor">محرر</option></select>
+    <div class="actions"><button id="inviteBtn" type="submit" data-i="sendInvite">إرسال الدعوة</button></div>
+    <p id="inviteStatus" class="status" role="status"></p>
+  </form>
+  <h3 data-i="teamMembers">أعضاء الفريق</h3><div id="teamList" class="muted">جارٍ التحميل…</div>
+</section>
   </section>
 </div>
 <script type="module">
@@ -75,20 +89,30 @@ const $ = id => document.getElementById(id);
 const showStatus = (id, message, type='') => { const el=$(id); el.textContent=message; el.className='status '+type; };
 const loginPanel=$('login'), dashboard=$('dashboard');
 let ownerEmail='';
+let currentRole='user';
 
 async function verifyOwner(){
   const {data:{user},error}=await supabase.auth.getUser();
   if(error || !user){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');return false;}
   const {data:profile,error:profileError}=await supabase.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
-  if(profileError || !profile || profile.role!=='owner'){
+  if(profileError || !profile || !['owner','admin','editor'].includes(profile.role)){
     await supabase.auth.signOut();
-    showStatus('loginStatus','هذا الحساب غير مخوّل للوصول إلى لوحة المالك.','error');
+    showStatus('loginStatus','هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.','error');
     dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');return false;
   }
+  currentRole=profile.role;
   ownerEmail=user.email||'';
-  $('ownerLabel').textContent='تم التحقق من صلاحية المالك: '+ownerEmail;
+  $('ownerLabel').textContent='تم التحقق من الصلاحية ('+currentRole+'): '+ownerEmail;
+  $('analyticsTabBtn').classList.toggle('hidden',currentRole!=='owner');
+  $('settingsTabBtn').classList.toggle('hidden',currentRole!=='owner');
+  $('teamTabBtn').classList.toggle('hidden',currentRole!=='owner');
+  const firstTab=currentRole==='owner'?'analytics':'reviews';
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===firstTab));
+  ['analytics','reviews','settings','team'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==firstTab));
   loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
-  await Promise.all([loadAnalytics(),loadReviews(),loadSettings()]);
+  const jobs=[loadReviews()];
+  if(currentRole==='owner')jobs.push(loadAnalytics(),loadSettings(),loadTeam());
+  await Promise.all(jobs);
   return true;
 }
 
@@ -103,7 +127,7 @@ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
-  ['analytics','reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
+  ['analytics','reviews','settings','team'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
 }));
 
 
@@ -128,9 +152,9 @@ async function loadAnalytics(){
  const pages={},sources={};data.forEach(v=>{pages[v.page_path]=(pages[v.page_path]||0)+1;const source=v.referrer_host||'مباشر / غير معروف';sources[source]=(sources[source]||0)+1;});renderCounts('popularPages',pages);renderCounts('trafficSources',sources);
 }
 const adminTranslations={
- ar:{dashboardTitle:'إدارة VORA Studio',logout:'تسجيل الخروج',analyticsTab:'الإحصائيات',reviewsTab:'التقييمات',settingsTab:'إعدادات الموقع',analyticsTitle:'إحصائيات الزيارات',analyticsNote:'الأرقام تبدأ بالظهور بعد تفعيل التتبع على الموقع المنشور.',refresh:'تحديث',allVisits:'إجمالي الزيارات',monthVisits:'زيارات آخر 30 يوماً',uniqueVisitors:'زوار مميزون خلال 30 يوماً',todayVisits:'زيارات اليوم',weekChart:'الزيارات خلال آخر 7 أيام',popularPages:'الصفحات الأكثر زيارة',trafficSources:'مصادر الزيارات',manageReviews:'إدارة التقييمات',reviewApprovalNote:'التقييم لا يظهر للعامة إلا بعد موافقتك.',siteSettings:'إعدادات الموقع'},
- fr:{dashboardTitle:'Administration VORA Studio',logout:'Déconnexion',analyticsTab:'Statistiques',reviewsTab:'Avis',settingsTab:'Paramètres du site',analyticsTitle:'Statistiques des visites',analyticsNote:'Les chiffres apparaîtront après activation du suivi sur le site publié.',refresh:'Actualiser',allVisits:'Visites totales',monthVisits:'Visites des 30 derniers jours',uniqueVisitors:'Visiteurs uniques sur 30 jours',todayVisits:'Visites aujourd’hui',weekChart:'Visites des 7 derniers jours',popularPages:'Pages les plus visitées',trafficSources:'Sources du trafic',manageReviews:'Gestion des avis',reviewApprovalNote:'Un avis ne sera public qu’après approbation.',siteSettings:'Paramètres du site'},
- en:{dashboardTitle:'VORA Studio Admin',logout:'Log out',analyticsTab:'Analytics',reviewsTab:'Reviews',settingsTab:'Site settings',analyticsTitle:'Visit analytics',analyticsNote:'Numbers will appear after tracking is active on the published website.',refresh:'Refresh',allVisits:'Total visits',monthVisits:'Visits in the last 30 days',uniqueVisitors:'Unique visitors in 30 days',todayVisits:'Today’s visits',weekChart:'Visits over the last 7 days',popularPages:'Most visited pages',trafficSources:'Traffic sources',manageReviews:'Review management',reviewApprovalNote:'Reviews appear publicly only after approval.',siteSettings:'Site settings'}
+ ar:{dashboardTitle:'إدارة VORA Studio',logout:'تسجيل الخروج',analyticsTab:'الإحصائيات',teamTab:'إدارة المسؤولين',teamTitle:'إدارة المسؤولين',teamNote:'أرسل دعوة بالبريد الإلكتروني وحدد صلاحية المسؤول أو المحرر.',inviteEmailLabel:'البريد الإلكتروني للشخص المدعو',inviteRoleLabel:'الصلاحية',sendInvite:'إرسال الدعوة',teamMembers:'أعضاء الفريق',reviewsTab:'التقييمات',settingsTab:'إعدادات الموقع',analyticsTitle:'إحصائيات الزيارات',analyticsNote:'الأرقام تبدأ بالظهور بعد تفعيل التتبع على الموقع المنشور.',refresh:'تحديث',allVisits:'إجمالي الزيارات',monthVisits:'زيارات آخر 30 يوماً',uniqueVisitors:'زوار مميزون خلال 30 يوماً',todayVisits:'زيارات اليوم',weekChart:'الزيارات خلال آخر 7 أيام',popularPages:'الصفحات الأكثر زيارة',trafficSources:'مصادر الزيارات',manageReviews:'إدارة التقييمات',reviewApprovalNote:'التقييم لا يظهر للعامة إلا بعد موافقتك.',siteSettings:'إعدادات الموقع'},
+ fr:{dashboardTitle:'Administration VORA Studio',logout:'Déconnexion',analyticsTab:'Statistiques',teamTab:'Équipe',teamTitle:'Gestion de l’équipe',teamNote:'Invitez une personne par e-mail et choisissez son rôle.',inviteEmailLabel:'Adresse e-mail de la personne invitée',inviteRoleLabel:'Rôle',sendInvite:'Envoyer l’invitation',teamMembers:'Membres de l’équipe',reviewsTab:'Avis',settingsTab:'Paramètres du site',analyticsTitle:'Statistiques des visites',analyticsNote:'Les chiffres apparaîtront après activation du suivi sur le site publié.',refresh:'Actualiser',allVisits:'Visites totales',monthVisits:'Visites des 30 derniers jours',uniqueVisitors:'Visiteurs uniques sur 30 jours',todayVisits:'Visites aujourd’hui',weekChart:'Visites des 7 derniers jours',popularPages:'Pages les plus visitées',trafficSources:'Sources du trafic',manageReviews:'Gestion des avis',reviewApprovalNote:'Un avis ne sera public qu’après approbation.',siteSettings:'Paramètres du site'},
+ en:{dashboardTitle:'VORA Studio Admin',logout:'Log out',analyticsTab:'Analytics',teamTab:'Team',teamTitle:'Team management',teamNote:'Invite someone by email and choose their access role.',inviteEmailLabel:'Invitee email address',inviteRoleLabel:'Role',sendInvite:'Send invitation',teamMembers:'Team members',reviewsTab:'Reviews',settingsTab:'Site settings',analyticsTitle:'Visit analytics',analyticsNote:'Numbers will appear after tracking is active on the published website.',refresh:'Refresh',allVisits:'Total visits',monthVisits:'Visits in the last 30 days',uniqueVisitors:'Unique visitors in 30 days',todayVisits:'Today’s visits',weekChart:'Visits over the last 7 days',popularPages:'Most visited pages',trafficSources:'Traffic sources',manageReviews:'Review management',reviewApprovalNote:'Reviews appear publicly only after approval.',siteSettings:'Site settings'}
 };
 function applyAdminLanguage(lang){const t=adminTranslations[lang]||adminTranslations.ar;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i])el.textContent=t[el.dataset.i];});try{localStorage.setItem('vora-admin-language',lang);}catch(e){}}
 $('adminLanguage').addEventListener('change',e=>applyAdminLanguage(e.target.value));
@@ -148,14 +172,45 @@ async function loadReviews(){
     const name=document.createElement('strong');name.textContent=(r.client_name||'عميل')+' · '+r.rating+'/5';
     const state=document.createElement('span');state.className='pill';state.textContent=r.is_approved?'معتمد':'بانتظار الموافقة';top.append(name,state);item.append(top);
     const body=document.createElement('p');body.textContent=r.review_text||'';body.style.margin='8px 0';item.append(body);
+    if(currentRole!=='editor'){
     const actions=document.createElement('div');actions.className='actions';
     const approve=document.createElement('button');approve.textContent=r.is_approved?'إلغاء الاعتماد':'اعتماد';approve.className='secondary';
     approve.onclick=async()=>{const {error}=await supabase.from('reviews').update({is_approved:!r.is_approved}).eq('id',r.id);if(error)alert('تعذر تحديث التقييم');else loadReviews();};
     const del=document.createElement('button');del.textContent='حذف';del.className='danger';
     del.onclick=async()=>{if(!confirm('هل تريد حذف التقييم؟'))return;const {error}=await supabase.from('reviews').delete().eq('id',r.id);if(error)alert('تعذر حذف التقييم');else loadReviews();};
-    actions.append(approve,del);item.append(actions);$('reviewList').append(item);
+    actions.append(approve,del);item.append(actions);
+    }
+    $('reviewList').append(item);
   });
 }
+
+async function loadTeam(){
+ const root=$('teamList');root.textContent='جارٍ التحميل…';
+ const {data,error}=await supabase.functions.invoke('manage-team',{body:{action:'list'}});
+ if(error||data?.error){root.textContent=data?.error||'تعذر تحميل أعضاء الفريق.';return;}
+ root.innerHTML='';
+ const members=data?.members||[];
+ if(!members.length){root.textContent='لا يوجد مسؤولون إضافيون حالياً.';return;}
+ members.forEach(member=>{
+  const item=document.createElement('div');item.className='item';
+  const top=document.createElement('div');top.className='row';
+  const label=document.createElement('strong');label.textContent=(member.full_name||member.email||member.user_id)+' · '+member.role;
+  const status=document.createElement('span');status.className='pill';status.textContent=member.email_confirmed?'مفعّل':'بانتظار تأكيد البريد';
+  top.append(label,status);item.append(top);
+  if(member.email){const email=document.createElement('p');email.className='muted small';email.textContent=member.email;item.append(email);}
+  const revoke=document.createElement('button');revoke.className='danger';revoke.textContent='إلغاء الصلاحية';
+  revoke.onclick=async()=>{if(!confirm('هل تريد إلغاء صلاحية هذا العضو؟'))return;revoke.disabled=true;const {data:result,error:revokeError}=await supabase.functions.invoke('manage-team',{body:{action:'revoke',user_id:member.user_id}});if(revokeError||result?.error){showStatus('inviteStatus',result?.error||'تعذر إلغاء الصلاحية.','error');revoke.disabled=false;return;}showStatus('inviteStatus','تم إلغاء الصلاحية.','success');await loadTeam();};
+  item.append(revoke);root.append(item);
+ });
+}
+$('inviteForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('inviteBtn').disabled=true;showStatus('inviteStatus','جارٍ إرسال الدعوة…');
+ const {data,error}=await supabase.functions.invoke('manage-team',{body:{action:'invite',email:$('inviteEmail').value.trim(),role:$('inviteRole').value}});
+ $('inviteBtn').disabled=false;
+ if(error||data?.error){showStatus('inviteStatus',data?.error||'تعذر إرسال الدعوة. تحقق من إعداد البريد.','error');return;}
+ $('inviteForm').reset();showStatus('inviteStatus','تم إنشاء الدعوة. يجب على الشخص تأكيد بريده الإلكتروني.','success');await loadTeam();
+});
+
 async function loadSettings(){
   const {data,error}=await supabase.from('site_settings').select('default_theme').eq('id',1).maybeSingle();
   if(!error&&data)$('theme').value=data.default_theme;
