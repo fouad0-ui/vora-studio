@@ -254,10 +254,17 @@ lang==="ar"?"الاسم":lang==="fr"?"Nom":"Name";
 document.getElementById("reviewText").placeholder=
 lang==="ar"?"اكتب شهادتك هنا":lang==="fr"?"Votre témoignage":"Write your review";
 }
-document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("language").addEventListener("change",e=>{
+setLanguage(e.target.value);
+try{localStorage.setItem("vora-language",e.target.value);}catch(e){}
+});
+try{
+const savedLanguage=localStorage.getItem("vora-language");
+if(["ar","fr","en"].includes(savedLanguage))document.getElementById("language").value=savedLanguage;
+}catch(e){}
 // Review submission is handled by the Supabase module below.
 document.getElementById("year").textContent=new Date().getFullYear();
-setLanguage("ar");
+setLanguage(document.getElementById("language").value||"ar");
 </script>
 
 <script type="module">
