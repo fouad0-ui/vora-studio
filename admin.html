@@ -136,14 +136,23 @@ $('refreshAnalytics').addEventListener('click',loadAnalytics);
 async function loadAnalytics(){
  const now=new Date();const monthStart=new Date(now);monthStart.setDate(now.getDate()-29);monthStart.setHours(0,0,0,0);
  const todayStart=new Date(now);todayStart.setHours(0,0,0,0);
- const [all,month,today,rows]=await Promise.all([
+ const [all,month,today]=await Promise.all([
   supabase.from('site_visits').select('id',{count:'exact',head:true}),
   supabase.from('site_visits').select('id',{count:'exact',head:true}).gte('created_at',monthStart.toISOString()),
-  supabase.from('site_visits').select('id',{count:'exact',head:true}).gte('created_at',todayStart.toISOString()),
-  supabase.from('site_visits').select('visitor_id,page_path,referrer_host,created_at').gte('created_at',monthStart.toISOString()).order('created_at',{ascending:false}).limit(10000)
+  supabase.from('site_visits').select('id',{count:'exact',head:true}).gte('created_at',todayStart.toISOString())
  ]);
- if(all.error||month.error||today.error||rows.error){$('visitsChart').textContent=tAdmin('analyticsFailed');return;}
- const data=rows.data||[];$('allVisits').textContent=Number(all.count||0).toLocaleString();$('monthVisits').textContent=Number(month.count||0).toLocaleString();$('uniqueVisitors').textContent=new Set(data.map(x=>x.visitor_id)).size.toLocaleString();$('todayVisits').textContent=Number(today.count||0).toLocaleString();
+ if(all.error||month.error||today.error){$('visitsChart').textContent=tAdmin('analyticsFailed');return;}
+ const data=[];
+ for(let offset=0;;offset+=1000){
+  const {data:page,error}=await supabase.from('site_visits')
+   .select('id,visitor_id,page_path,referrer_host,created_at')
+   .gte('created_at',monthStart.toISOString()).lte('created_at',now.toISOString())
+   .order('created_at',{ascending:false}).order('id',{ascending:false})
+   .range(offset,offset+999);
+  if(error){$('visitsChart').textContent=tAdmin('analyticsFailed');return;}
+  data.push(...(page||[]));
+  if(!page||page.length<1000)break;
+ }$('allVisits').textContent=Number(all.count||0).toLocaleString();$('monthVisits').textContent=Number(month.count||0).toLocaleString();$('uniqueVisitors').textContent=new Set(data.map(x=>x.visitor_id)).size.toLocaleString();$('todayVisits').textContent=Number(today.count||0).toLocaleString();
  const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);d.setHours(0,0,0,0);days.push({date:d,count:0});}
  data.forEach(v=>{const d=new Date(v.created_at);const day=days.find(x=>x.date.toDateString()===d.toDateString());if(day)day.count++;});
  const max=Math.max(1,...days.map(x=>x.count));$('visitsChart').innerHTML='';
