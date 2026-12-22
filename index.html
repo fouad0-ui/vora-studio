@@ -78,6 +78,7 @@ input,textarea{
  font:inherit;
 }
 textarea{min-height:120px;resize:vertical}
+label{color:var(--muted);font-size:14px;text-align:start}
 button{
  padding:13px;background:var(--accent);color:#101014;
  border:0;border-radius:5px;font-weight:bold;cursor:pointer;
@@ -159,12 +160,15 @@ footer a{color:var(--accent);text-decoration:none}
     <h3 data-i="shareTitle">شاركنا تجربتك</h3>
     <p data-i="shareDesc">يمكنك تقديم شهادتك بلغتك الأصلية.</p>
     <form id="reviewForm">
+      <label for="clientName" data-i="nameLabel">الاسم</label>
       <input id="clientName" required placeholder="الاسم">
+      <label for="reviewLanguage" data-i="reviewLanguageLabel">لغة التقييم</label>
       <select id="reviewLanguage">
         <option value="ar">العربية</option>
         <option value="fr">Français</option>
         <option value="en">English</option>
       </select>
+      <label for="rating" data-i="ratingLabel">التقييم</label>
       <select id="rating">
         <option value="5">★★★★★ - 5/5</option>
         <option value="4">★★★★ - 4/5</option>
@@ -172,6 +176,7 @@ footer a{color:var(--accent);text-decoration:none}
         <option value="2">★★ - 2/5</option>
         <option value="1">★ - 1/5</option>
       </select>
+      <label for="reviewText" data-i="reviewTextLabel">نص التقييم</label>
       <textarea id="reviewText" required placeholder="اكتب شهادتك هنا"></textarea>
       <button type="submit" data-i="submit">إرسال الشهادة</button>
     </form>
@@ -207,7 +212,7 @@ s2:"الحضور الرقمي",sd2:"تحسين طريقة تقديم علامت�
 s3:"تجربة المستخدم",sd3:"واجهات واضحة وسهلة الاستخدام على مختلف الأجهزة.",
 reviewsTitle:"آراء العملاء",reviewsDesc:"نقدّر ثقة عملائنا ومشاركتهم تجاربهم.",
 shareTitle:"شاركنا تجربتك",shareDesc:"يمكنك تقديم شهادتك بلغتك الأصلية.",
-submit:"إرسال الشهادة",contactTitle:"لنعمل معاً",contactDesc:"هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟"
+submit:"إرسال الشهادة",nameLabel:"الاسم",reviewLanguageLabel:"لغة التقييم",ratingLabel:"التقييم",reviewTextLabel:"نص التقييم",contactTitle:"لنعمل معاً",contactDesc:"هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟"
 },
 fr:{
 home:"Accueil",services:"Services",reviews:"Avis",contact:"Contact",analyticsNotice:"Les statistiques de visites utilisent un identifiant aléatoire enregistré dans votre navigateur et ne contiennent ni votre nom ni votre adresse e-mail.",
@@ -219,7 +224,7 @@ s2:"Présence numérique",sd2:"Améliorez la présentation de votre marque en li
 s3:"Expérience utilisateur",sd3:"Des interfaces simples et intuitives.",
 reviewsTitle:"Avis clients",reviewsDesc:"La confiance de nos clients compte.",
 shareTitle:"Partagez votre expérience",shareDesc:"Rédigez votre avis dans votre langue.",
-submit:"Envoyer l'avis",contactTitle:"Travaillons ensemble",contactDesc:"Vous souhaitez développer votre présence en ligne ?"
+submit:"Envoyer l'avis",nameLabel:"Nom",reviewLanguageLabel:"Langue de l’avis",ratingLabel:"Note",reviewTextLabel:"Votre avis",contactTitle:"Travaillons ensemble",contactDesc:"Vous souhaitez développer votre présence en ligne ?"
 },
 en:{
 home:"Home",services:"Services",reviews:"Reviews",contact:"Contact",analyticsNotice:"Visit statistics use a random identifier stored in your browser and do not include your name or email address.",
@@ -231,7 +236,7 @@ s2:"Digital Presence",sd2:"Improve how your brand appears online.",
 s3:"User Experience",sd3:"Clear and easy-to-use interfaces.",
 reviewsTitle:"Client Reviews",reviewsDesc:"We value our clients' trust and feedback.",
 shareTitle:"Share Your Experience",shareDesc:"Submit your review in your original language.",
-submit:"Submit Review",contactTitle:"Let's Work Together",contactDesc:"Ready to improve your digital presence?"
+submit:"Submit Review",nameLabel:"Name",reviewLanguageLabel:"Review language",ratingLabel:"Rating",reviewTextLabel:"Your review",contactTitle:"Let's Work Together",contactDesc:"Ready to improve your digital presence?"
 }
 };
 
