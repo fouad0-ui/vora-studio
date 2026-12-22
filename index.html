@@ -313,6 +313,19 @@ async function loadPublicContent(){
  try{const saved=localStorage.getItem('vora-theme');if(saved==='light'||saved==='dark')savedTheme=saved;}catch(e){}
  applyTheme(savedTheme||settings.data?.default_theme||'dark',false);
 }
+
+async function loadServices(){
+ const root=$('services').querySelector('.grid');
+ root.querySelectorAll('[data-dynamic-service]').forEach(el=>el.remove());
+ const {data,error}=await supabase.from('services').select('id,title_ar,description_ar,title_fr,description_fr,title_en,description_en').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+ if(error)return;
+ (data||[]).forEach((service,index)=>{
+  const current=lang(),title=service['title_'+current]||service.title_ar||service.title_en||'',description=service['description_'+current]||service.description_ar||service.description_en||'';
+  const card=document.createElement('article');card.className='card';card.dataset.dynamicService='true';
+  addText(card,'div',String(index+4).padStart(2,'0'),'number');addText(card,'h3',title);addText(card,'p',description);root.append(card);
+ });
+}
+
 function applyTheme(theme,persist=true){
  const light=theme==='light';
  if(persist)try{localStorage.setItem('vora-theme',theme);}catch(e){}
@@ -341,8 +354,9 @@ $('reviewForm').addEventListener('submit',async e=>{
   :(current==='ar'?'تم استلام تقييمك وسيظهر بعد مراجعته والموافقة عليه.':current==='fr'?'Votre avis a été reçu et sera publié après validation.':'Your review was received and will appear after approval.');
  if(!error)$('reviewForm').reset();
 });
-$('language').addEventListener('change',loadPublicContent);
+$('language').addEventListener('change',()=>{loadPublicContent();loadServices();});
 loadPublicContent();
+loadServices();
 </script>
 
 </body>
