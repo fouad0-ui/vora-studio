@@ -318,6 +318,7 @@ async function loadPublicContent(){
 }
 function applyTheme(theme){
  const light=theme==='light';
+ try{localStorage.setItem('vora-theme',theme);}catch(e){}
  document.documentElement.style.setProperty('--bg',light?'#f5f4f1':'#101014');
  document.documentElement.style.setProperty('--surface',light?'#ffffff':'#19191f');
  document.documentElement.style.setProperty('--text',light?'#191919':'#f5f3f0');
