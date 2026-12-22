@@ -167,7 +167,7 @@ const adminTranslations={
 };
 function tAdmin(key){const lang=document.documentElement.lang||'ar';return adminTranslations[lang]?.[key]||adminTranslations.ar[key]||key;}
 function applyAdminLanguage(lang){const t=adminTranslations[lang]||adminTranslations.ar;document.title=t.pageTitle;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i])el.textContent=t[el.dataset.i];});if(ownerEmail){const roleLabel=currentRole==='owner'?t.ownerRole:currentRole==='admin'?t.adminRole:t.editorRole;$('ownerLabel').textContent=t.verifiedRole+' ('+roleLabel+'): '+ownerEmail;}try{localStorage.setItem('vora-admin-language',lang);}catch(e){}}
-$('adminLanguage').addEventListener('change',e=>applyAdminLanguage(e.target.value));
+$('adminLanguage').addEventListener('change',async e=>{applyAdminLanguage(e.target.value);if(!dashboard.classList.contains('hidden')){const jobs=[loadReviews()];if(currentRole==='owner')jobs.push(loadAnalytics(),loadTeam());await Promise.all(jobs);}});
 try{$('adminLanguage').value=localStorage.getItem('vora-admin-language')||'ar';}catch(e){}
 applyAdminLanguage($('adminLanguage').value);
 
