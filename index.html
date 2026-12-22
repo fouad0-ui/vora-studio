@@ -308,12 +308,13 @@ async function loadPublicContent(){
   addText(card,'h3',r.client_name);addText(card,'div','★'.repeat(Math.max(0,Math.min(5,Number(r.rating))))+'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)))),'tag');
   addText(card,'p',r.review_text);reviewRoot.append(card);
  });
- if(settings.data?.default_theme)applyTheme(settings.data.default_theme);
- try{const saved=localStorage.getItem('vora-theme');if(saved==='light'||saved==='dark')applyTheme(saved);}catch(e){}
+ let savedTheme=null;
+ try{const saved=localStorage.getItem('vora-theme');if(saved==='light'||saved==='dark')savedTheme=saved;}catch(e){}
+ applyTheme(savedTheme||settings.data?.default_theme||'dark',false);
 }
-function applyTheme(theme){
+function applyTheme(theme,persist=true){
  const light=theme==='light';
- try{localStorage.setItem('vora-theme',theme);}catch(e){}
+ if(persist)try{localStorage.setItem('vora-theme',theme);}catch(e){}
  document.documentElement.style.setProperty('--bg',light?'#f5f4f1':'#101014');
  document.documentElement.style.setProperty('--surface',light?'#ffffff':'#19191f');
  document.documentElement.style.setProperty('--text',light?'#191919':'#f5f3f0');
