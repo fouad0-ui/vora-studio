@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#ffffff">
 <title>VORA Studio | لوحة الإدارة</title>
 <style>
-:root{color-scheme:dark;--bg:#101014;--panel:#19191f;--line:#303039;--text:#f5f3f0;--muted:#aaa7b0;--gold:#c6a779;--danger:#d66b6b;--ok:#80b89a}
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--line:#e5e7eb;--text:#171717;--muted:#666b73;--gold:#c6a779;--danger:#b42318;--ok:#18794e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Arial,sans-serif}
-button,input,textarea,select{font:inherit}button{border:0;border-radius:7px;padding:10px 16px;background:var(--gold);color:#151515;font-weight:700;cursor:pointer}button.secondary{background:#303039;color:var(--text)}button.danger{background:#582c32;color:#ffdadd}button:disabled{opacity:.55;cursor:wait}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:7px;padding:10px 16px;background:var(--gold);color:#151515;font-weight:700;cursor:pointer}button.secondary{background:#f1f2f4;color:#252525;border:1px solid #e1e3e6}button.danger{background:#fff0ef;color:#a21d17;border:1px solid #f1c5c2}button:disabled{opacity:.55;cursor:wait}
 .wrap{width:min(1100px,92%);margin:35px auto}.brand{font-size:24px;letter-spacing:3px;font-weight:bold}.brand span{color:var(--gold)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
 h1,h2,h3{margin:0 0 12px}h1{font-size:30px}h2{font-size:21px;color:var(--gold)}label{display:block;margin:10px 0 5px;color:var(--muted)}
-input,textarea,select{width:100%;background:#111116;color:var(--text);border:1px solid #454550;border-radius:7px;padding:11px}textarea{min-height:75px;resize:vertical}
+input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px solid #d1d5db;border-radius:7px;padding:11px}textarea{min-height:75px;resize:vertical}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.status{margin-top:12px;color:var(--muted);min-height:24px}.status.error{color:#ff9999}.status.success{color:var(--ok)}.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.pill{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{outline:2px solid var(--gold)}.check{width:auto;margin-inline-start:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.panel{padding:16px}h1{font-size:25px}}
 </style>
@@ -33,32 +33,11 @@ input,textarea,select{width:100%;background:#111116;color:var(--text);border:1px
   <section id="dashboard" class="hidden">
     <div class="panel top"><div><h1>إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
     <div class="panel tabs">
-      <button class="active" data-tab="projects">المشاريع</button>
+      
       <button data-tab="reviews">التقييمات</button>
       <button data-tab="settings">إعدادات الموقع</button>
     </div>
 
-    <section id="tab-projects" class="panel">
-      <h2>إضافة مشروع</h2>
-      <form id="projectForm">
-        <input id="editingProjectId" type="hidden">
-        <div class="grid">
-          <div><label>العنوان بالعربية</label><input id="titleAr" required></div>
-          <div><label>Titre en français</label><input id="titleFr"></div>
-          <div><label>Title in English</label><input id="titleEn"></div>
-          <div><label>رابط المشروع</label><input id="projectUrl" type="url" placeholder="https://"></div>
-          <div><label>رابط الصورة</label><input id="imageUrl" type="url" placeholder="https://"></div>
-          <div><label>ترتيب العرض</label><input id="displayOrder" type="number" value="0"></div>
-        </div>
-        <label>الوصف بالعربية</label><textarea id="descAr"></textarea>
-        <label>Description en français</label><textarea id="descFr"></textarea>
-        <label>Description in English</label><textarea id="descEn"></textarea>
-        <label><input id="published" class="check" type="checkbox"> نشر المشروع على الموقع</label>
-        <div class="actions"><button type="submit">حفظ المشروع</button></div>
-        <p id="projectStatus" class="status" role="status"></p>
-      </form>
-      <h2 style="margin-top:28px">المشاريع الحالية</h2><div id="projectList" class="muted">جارٍ التحميل…</div>
-    </section>
 
     <section id="tab-reviews" class="panel hidden">
       <h2>إدارة التقييمات</h2><p class="muted small">التقييم لا يظهر للعامة إلا بعد موافقتك.</p>
@@ -98,7 +77,7 @@ async function verifyOwner(){
   ownerEmail=user.email||'';
   $('ownerLabel').textContent='تم التحقق من صلاحية المالك: '+ownerEmail;
   loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
-  await Promise.all([loadProjects(),loadReviews(),loadSettings()]);
+  await Promise.all([loadReviews(),loadSettings()]);
   return true;
 }
 
@@ -113,51 +92,9 @@ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
-  ['projects','reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
+  ['reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
 }));
 
-async function loadProjects(){
-  const {data,error}=await supabase.from('projects').select('*').order('display_order',{ascending:true});
-  if(error){$('projectList').textContent='تعذر تحميل المشاريع.';return;}
-  $('projectList').innerHTML='';
-  if(!data.length){$('projectList').textContent='لا توجد مشاريع محفوظة بعد.';return;}
-  data.forEach(p=>{
-    const item=document.createElement('div');item.className='item';
-    const title=typeof p.title==='object'?(p.title.ar||p.title.en||'مشروع'):p.title;
-    const head=document.createElement('div');head.className='row';
-    const name=document.createElement('strong');name.textContent=title;
-    const state=document.createElement('span');state.className='pill';state.textContent=p.is_published?'منشور':'مسودة';
-    head.append(name,state);item.append(head);
-    const actions=document.createElement('div');actions.className='actions';
-    const edit=document.createElement('button');edit.className='secondary';edit.textContent='تعديل';
-    edit.onclick=()=>{
-      $('editingProjectId').value=p.id;
-      $('titleAr').value=p.title?.ar||'';$('titleFr').value=p.title?.fr||'';$('titleEn').value=p.title?.en||'';
-      $('descAr').value=p.description?.ar||'';$('descFr').value=p.description?.fr||'';$('descEn').value=p.description?.en||'';
-      $('projectUrl').value=p.project_url||'';$('imageUrl').value=p.image_url||'';
-      $('displayOrder').value=p.display_order||0;$('published').checked=!!p.is_published;
-      showStatus('projectStatus','أنت تعدّل مشروعاً موجوداً. احفظ التغييرات لتطبيقها.');
-      $('projectForm').scrollIntoView({behavior:'smooth',block:'start'});
-    };
-    const toggle=document.createElement('button');toggle.className='secondary';toggle.textContent=p.is_published?'إلغاء النشر':'نشر';
-    toggle.onclick=async()=>{const {error}=await supabase.from('projects').update({is_published:!p.is_published}).eq('id',p.id);if(error)alert('تعذر تحديث المشروع');else loadProjects();};
-    const del=document.createElement('button');del.className='danger';del.textContent='حذف';
-    del.onclick=async()=>{if(!confirm('هل تريد حذف هذا المشروع نهائياً؟'))return;const {error}=await supabase.from('projects').delete().eq('id',p.id);if(error)alert('تعذر حذف المشروع');else loadProjects();};
-    actions.append(edit,toggle,del);item.append(actions);$('projectList').append(item);
-  });
-}
-$('projectForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const title={ar:$('titleAr').value.trim(),fr:$('titleFr').value.trim(),en:$('titleEn').value.trim()};
-  const description={ar:$('descAr').value.trim(),fr:$('descFr').value.trim(),en:$('descEn').value.trim()};
-  const row={title,description,project_url:$('projectUrl').value.trim()||null,image_url:$('imageUrl').value.trim()||null,is_published:$('published').checked,display_order:Number($('displayOrder').value)||0};
-  const editingId=$('editingProjectId').value;
-  const result=editingId
-    ? await supabase.from('projects').update(row).eq('id',editingId)
-    : await supabase.from('projects').insert(row);
-  if(result.error){showStatus('projectStatus','تعذر حفظ المشروع.','error');return;}
-  $('projectForm').reset();$('editingProjectId').value='';$('displayOrder').value='0';showStatus('projectStatus',editingId?'تم تحديث المشروع.':'تم حفظ المشروع.','success');await loadProjects();
-});
 
 async function loadReviews(){
   const {data,error}=await supabase.from('reviews').select('*').order('created_at',{ascending:false});
