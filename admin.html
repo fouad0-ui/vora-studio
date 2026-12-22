@@ -13,7 +13,7 @@ button,input,textarea,select{font:inherit}button{border:0;border-radius:7px;padd
 h1,h2,h3{margin:0 0 12px}h1{font-size:30px}h2{font-size:21px;color:var(--gold)}label{display:block;margin:10px 0 5px;color:var(--muted)}
 input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px solid #d1d5db;border-radius:7px;padding:11px}textarea{min-height:75px;resize:vertical}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.status{margin-top:12px;color:var(--muted);min-height:24px}.status.error{color:#ff9999}.status.success{color:var(--ok)}.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.pill{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{outline:2px solid var(--gold)}.check{width:auto;margin-inline-start:8px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.panel{padding:16px}h1{font-size:25px}}
+.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.stat-card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}.stat-card strong{font-size:27px;color:var(--text)}.chart-bars{display:grid;gap:10px;margin:16px 0 28px}.bar-row{display:grid;grid-template-columns:65px 1fr 45px;gap:10px;align-items:center;font-size:13px}.bar-track{height:12px;background:#f0f1f3;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:var(--gold);border-radius:20px}.analytics-lists{margin-top:20px}@media(max-width:850px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.panel{padding:16px}h1{font-size:25px}}
 </style>
 </head>
 <body>
@@ -31,21 +31,32 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
   </section>
 
   <section id="dashboard" class="hidden">
-    <div class="panel top"><div><h1>إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
+    <div class="panel top"><div><h1 data-i="dashboardTitle">إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><div class="row"><select id="adminLanguage" aria-label="لغة لوحة التحكم" style="width:auto"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button id="logoutBtn" class="secondary" data-i="logout">تسجيل الخروج</button></div></div>
     <div class="panel tabs">
-      
-      <button data-tab="reviews">التقييمات</button>
-      <button data-tab="settings">إعدادات الموقع</button>
-    </div>
+  <button class="active" data-tab="analytics" data-i="analyticsTab">الإحصائيات</button>
+  <button data-tab="reviews" data-i="reviewsTab">التقييمات</button>
+  <button data-tab="settings" data-i="settingsTab">إعدادات الموقع</button>
+</div>
+<section id="tab-analytics" class="panel">
+  <div class="row"><div><h2 data-i="analyticsTitle">إحصائيات الزيارات</h2><p class="muted small" data-i="analyticsNote">الأرقام تبدأ بالظهور بعد تفعيل التتبع على الموقع المنشور.</p></div><button id="refreshAnalytics" class="secondary" data-i="refresh">تحديث</button></div>
+  <div class="grid stats-grid">
+    <div class="stat-card"><span data-i="allVisits">إجمالي الزيارات</span><strong id="allVisits">—</strong></div>
+    <div class="stat-card"><span data-i="monthVisits">زيارات آخر 30 يوماً</span><strong id="monthVisits">—</strong></div>
+    <div class="stat-card"><span data-i="uniqueVisitors">زوار مميزون خلال 30 يوماً</span><strong id="uniqueVisitors">—</strong></div>
+    <div class="stat-card"><span data-i="todayVisits">زيارات اليوم</span><strong id="todayVisits">—</strong></div>
+  </div>
+  <h3 data-i="weekChart">الزيارات خلال آخر 7 أيام</h3><div id="visitsChart" class="chart-bars"></div>
+  <div class="grid analytics-lists"><div><h3 data-i="popularPages">الصفحات الأكثر زيارة</h3><div id="popularPages" class="muted">—</div></div><div><h3 data-i="trafficSources">مصادر الزيارات</h3><div id="trafficSources" class="muted">—</div></div></div>
+</section>
 
 
     <section id="tab-reviews" class="panel hidden">
-      <h2>إدارة التقييمات</h2><p class="muted small">التقييم لا يظهر للعامة إلا بعد موافقتك.</p>
+      <h2 data-i="manageReviews">إدارة التقييمات</h2><p class="muted small" data-i="reviewApprovalNote">التقييم لا يظهر للعامة إلا بعد موافقتك.</p>
       <div id="reviewList" class="muted">جارٍ التحميل…</div>
     </section>
 
     <section id="tab-settings" class="panel hidden">
-      <h2>إعدادات الموقع</h2>
+      <h2 data-i="siteSettings">إعدادات الموقع</h2>
       <label for="theme">المظهر الافتراضي</label>
       <select id="theme"><option value="dark">داكن</option><option value="light">فاتح</option></select>
       <div class="actions"><button id="saveSettings">حفظ الإعدادات</button></div>
@@ -77,7 +88,7 @@ async function verifyOwner(){
   ownerEmail=user.email||'';
   $('ownerLabel').textContent='تم التحقق من صلاحية المالك: '+ownerEmail;
   loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
-  await Promise.all([loadReviews(),loadSettings()]);
+  await Promise.all([loadAnalytics(),loadReviews(),loadSettings()]);
   return true;
 }
 
@@ -92,9 +103,39 @@ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
-  ['reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
+  ['analytics','reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
 }));
 
+
+
+$('refreshAnalytics').addEventListener('click',loadAnalytics);
+async function loadAnalytics(){
+ const now=new Date();const monthStart=new Date(now);monthStart.setDate(now.getDate()-29);monthStart.setHours(0,0,0,0);
+ const todayStart=new Date(now);todayStart.setHours(0,0,0,0);
+ const [all,month,today,rows]=await Promise.all([
+  supabase.from('site_visits').select('id',{count:'exact',head:true}),
+  supabase.from('site_visits').select('id',{count:'exact',head:true}).gte('created_at',monthStart.toISOString()),
+  supabase.from('site_visits').select('id',{count:'exact',head:true}).gte('created_at',todayStart.toISOString()),
+  supabase.from('site_visits').select('visitor_id,page_path,referrer_host,created_at').gte('created_at',monthStart.toISOString()).order('created_at',{ascending:false}).limit(10000)
+ ]);
+ if(all.error||month.error||today.error||rows.error){$('visitsChart').textContent='تعذر تحميل الإحصائيات. تحقق من صلاحيات الحساب.';return;}
+ const data=rows.data||[];$('allVisits').textContent=Number(all.count||0).toLocaleString();$('monthVisits').textContent=Number(month.count||0).toLocaleString();$('uniqueVisitors').textContent=new Set(data.map(x=>x.visitor_id)).size.toLocaleString();$('todayVisits').textContent=Number(today.count||0).toLocaleString();
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);d.setHours(0,0,0,0);days.push({date:d,count:0});}
+ data.forEach(v=>{const d=new Date(v.created_at);const day=days.find(x=>x.date.toDateString()===d.toDateString());if(day)day.count++;});
+ const max=Math.max(1,...days.map(x=>x.count));$('visitsChart').innerHTML='';
+ days.forEach(day=>{const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.textContent=new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'short'}).format(day.date);const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('div');bar.className='bar-fill';bar.style.width=(day.count/max*100)+'%';track.append(bar);const count=document.createElement('strong');count.textContent=day.count.toLocaleString();row.append(label,track,count);$('visitsChart').append(row);});
+ const renderCounts=(id,counts)=>{const root=$(id);root.innerHTML='';const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);if(!entries.length){root.textContent='لا توجد بيانات بعد.';return;}entries.forEach(([label,count])=>{const line=document.createElement('div');line.className='item row';const name=document.createElement('span');name.textContent=label;const value=document.createElement('strong');value.textContent=count.toLocaleString();line.append(name,value);root.append(line);});};
+ const pages={},sources={};data.forEach(v=>{pages[v.page_path]=(pages[v.page_path]||0)+1;const source=v.referrer_host||'مباشر / غير معروف';sources[source]=(sources[source]||0)+1;});renderCounts('popularPages',pages);renderCounts('trafficSources',sources);
+}
+const adminTranslations={
+ ar:{dashboardTitle:'إدارة VORA Studio',logout:'تسجيل الخروج',analyticsTab:'الإحصائيات',reviewsTab:'التقييمات',settingsTab:'إعدادات الموقع',analyticsTitle:'إحصائيات الزيارات',analyticsNote:'الأرقام تبدأ بالظهور بعد تفعيل التتبع على الموقع المنشور.',refresh:'تحديث',allVisits:'إجمالي الزيارات',monthVisits:'زيارات آخر 30 يوماً',uniqueVisitors:'زوار مميزون خلال 30 يوماً',todayVisits:'زيارات اليوم',weekChart:'الزيارات خلال آخر 7 أيام',popularPages:'الصفحات الأكثر زيارة',trafficSources:'مصادر الزيارات',manageReviews:'إدارة التقييمات',reviewApprovalNote:'التقييم لا يظهر للعامة إلا بعد موافقتك.',siteSettings:'إعدادات الموقع'},
+ fr:{dashboardTitle:'Administration VORA Studio',logout:'Déconnexion',analyticsTab:'Statistiques',reviewsTab:'Avis',settingsTab:'Paramètres du site',analyticsTitle:'Statistiques des visites',analyticsNote:'Les chiffres apparaîtront après activation du suivi sur le site publié.',refresh:'Actualiser',allVisits:'Visites totales',monthVisits:'Visites des 30 derniers jours',uniqueVisitors:'Visiteurs uniques sur 30 jours',todayVisits:'Visites aujourd’hui',weekChart:'Visites des 7 derniers jours',popularPages:'Pages les plus visitées',trafficSources:'Sources du trafic',manageReviews:'Gestion des avis',reviewApprovalNote:'Un avis ne sera public qu’après approbation.',siteSettings:'Paramètres du site'},
+ en:{dashboardTitle:'VORA Studio Admin',logout:'Log out',analyticsTab:'Analytics',reviewsTab:'Reviews',settingsTab:'Site settings',analyticsTitle:'Visit analytics',analyticsNote:'Numbers will appear after tracking is active on the published website.',refresh:'Refresh',allVisits:'Total visits',monthVisits:'Visits in the last 30 days',uniqueVisitors:'Unique visitors in 30 days',todayVisits:'Today’s visits',weekChart:'Visits over the last 7 days',popularPages:'Most visited pages',trafficSources:'Traffic sources',manageReviews:'Review management',reviewApprovalNote:'Reviews appear publicly only after approval.',siteSettings:'Site settings'}
+};
+function applyAdminLanguage(lang){const t=adminTranslations[lang]||adminTranslations.ar;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i])el.textContent=t[el.dataset.i];});try{localStorage.setItem('vora-admin-language',lang);}catch(e){}}
+$('adminLanguage').addEventListener('change',e=>applyAdminLanguage(e.target.value));
+try{$('adminLanguage').value=localStorage.getItem('vora-admin-language')||'ar';}catch(e){}
+applyAdminLanguage($('adminLanguage').value);
 
 async function loadReviews(){
   const {data,error}=await supabase.from('reviews').select('*').order('created_at',{ascending:false});
