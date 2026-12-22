@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>VORA Studio | لوحة الإدارة</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#19191f;--line:#303039;--text:#f5f3f0;--muted:#aaa7b0;--gold:#c6a779;--danger:#d66b6b;--ok:#80b89a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:7px;padding:10px 16px;background:var(--gold);color:#151515;font-weight:700;cursor:pointer}button.secondary{background:#303039;color:var(--text)}button.danger{background:#582c32;color:#ffdadd}button:disabled{opacity:.55;cursor:wait}
+.wrap{width:min(1100px,92%);margin:35px auto}.brand{font-size:24px;letter-spacing:3px;font-weight:bold}.brand span{color:var(--gold)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+h1,h2,h3{margin:0 0 12px}h1{font-size:30px}h2{font-size:21px;color:var(--gold)}label{display:block;margin:10px 0 5px;color:var(--muted)}
+input,textarea,select{width:100%;background:#111116;color:var(--text);border:1px solid #454550;border-radius:7px;padding:11px}textarea{min-height:75px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.status{margin-top:12px;color:var(--muted);min-height:24px}.status.error{color:#ff9999}.status.success{color:var(--ok)}.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.pill{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{outline:2px solid var(--gold)}.check{width:auto;margin-inline-start:8px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.panel{padding:16px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">VORA<span>.</span></div><span class="pill">لوحة الإدارة الآمنة</span></div>
+  <section id="login" class="panel">
+    <h1>تسجيل دخول المالك</h1>
+    <p class="muted">هذه الصفحة مخصصة لحساب المالك فقط. لا تنشئ حساباً جديداً من هنا.</p>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+      <div class="actions"><button id="loginBtn" type="submit">تسجيل الدخول</button><a href="./index.html" class="muted" style="padding:9px">العودة للموقع</a></div>
+    </form>
+    <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel top"><div><h1>إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
+    <div class="panel tabs">
+      <button class="active" data-tab="projects">المشاريع</button>
+      <button data-tab="reviews">التقييمات</button>
+      <button data-tab="settings">إعدادات الموقع</button>
+    </div>
+
+    <section id="tab-projects" class="panel">
+      <h2>إضافة مشروع</h2>
+      <form id="projectForm">
+        <div class="grid">
+          <div><label>العنوان بالعربية</label><input id="titleAr" required></div>
+          <div><label>Titre en français</label><input id="titleFr"></div>
+          <div><label>Title in English</label><input id="titleEn"></div>
+          <div><label>رابط المشروع</label><input id="projectUrl" type="url" placeholder="https://"></div>
+          <div><label>رابط الصورة</label><input id="imageUrl" type="url" placeholder="https://"></div>
+          <div><label>ترتيب العرض</label><input id="displayOrder" type="number" value="0"></div>
+        </div>
+        <label>الوصف بالعربية</label><textarea id="descAr"></textarea>
+        <label>Description en français</label><textarea id="descFr"></textarea>
+        <label>Description in English</label><textarea id="descEn"></textarea>
+        <label><input id="published" class="check" type="checkbox"> نشر المشروع على الموقع</label>
+        <div class="actions"><button type="submit">حفظ المشروع</button></div>
+        <p id="projectStatus" class="status" role="status"></p>
+      </form>
+      <h2 style="margin-top:28px">المشاريع الحالية</h2><div id="projectList" class="muted">جارٍ التحميل…</div>
+    </section>
+
+    <section id="tab-reviews" class="panel hidden">
+      <h2>إدارة التقييمات</h2><p class="muted small">التقييم لا يظهر للعامة إلا بعد موافقتك.</p>
+      <div id="reviewList" class="muted">جارٍ التحميل…</div>
+    </section>
+
+    <section id="tab-settings" class="panel hidden">
+      <h2>إعدادات الموقع</h2>
+      <label for="theme">المظهر الافتراضي</label>
+      <select id="theme"><option value="dark">داكن</option><option value="light">فاتح</option></select>
+      <div class="actions"><button id="saveSettings">حفظ الإعدادات</button></div>
+      <p id="settingsStatus" class="status" role="status"></p>
+    </section>
+  </section>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://yfqngzqmyvtiphgylecu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Rxa6q7UUMhDZSPkgZO9cuA_oD1-JNfT';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+const $ = id => document.getElementById(id);
+const showStatus = (id, message, type='') => { const el=$(id); el.textContent=message; el.className='status '+type; };
+const loginPanel=$('login'), dashboard=$('dashboard');
+let ownerEmail='';
+
+async function verifyOwner(){
+  const {data:{user},error}=await supabase.auth.getUser();
+  if(error || !user){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');return false;}
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
+  if(profileError || !profile || profile.role!=='owner'){
+    await supabase.auth.signOut();
+    showStatus('loginStatus','هذا الحساب غير مخوّل للوصول إلى لوحة المالك.','error');
+    dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');return false;
+  }
+  ownerEmail=user.email||'';
+  $('ownerLabel').textContent='تم التحقق من صلاحية المالك: '+ownerEmail;
+  loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
+  await Promise.all([loadProjects(),loadReviews(),loadSettings()]);
+  return true;
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginBtn').disabled=true;showStatus('loginStatus','جارٍ التحقق من بيانات الدخول…');
+  const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  $('loginBtn').disabled=false;
+  if(error){showStatus('loginStatus','تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.','error');return;}
+  await verifyOwner();
+});
+$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');showStatus('loginStatus','تم تسجيل الخروج.','success');});
+supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+  ['projects','reviews','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
+}));
+
+async function loadProjects(){
+  const {data,error}=await supabase.from('projects').select('*').order('display_order',{ascending:true});
+  if(error){$('projectList').textContent='تعذر تحميل المشاريع.';return;}
+  $('projectList').innerHTML='';
+  if(!data.length){$('projectList').textContent='لا توجد مشاريع محفوظة بعد.';return;}
+  data.forEach(p=>{
+    const item=document.createElement('div');item.className='item';
+    const title=typeof p.title==='object'?(p.title.ar||p.title.en||'مشروع'):p.title;
+    const head=document.createElement('div');head.className='row';
+    const name=document.createElement('strong');name.textContent=title;
+    const state=document.createElement('span');state.className='pill';state.textContent=p.is_published?'منشور':'مسودة';
+    head.append(name,state);item.append(head);
+    const actions=document.createElement('div');actions.className='actions';
+    const toggle=document.createElement('button');toggle.className='secondary';toggle.textContent=p.is_published?'إلغاء النشر':'نشر';
+    toggle.onclick=async()=>{const {error}=await supabase.from('projects').update({is_published:!p.is_published}).eq('id',p.id);if(error)alert('تعذر تحديث المشروع');else loadProjects();};
+    const del=document.createElement('button');del.className='danger';del.textContent='حذف';
+    del.onclick=async()=>{if(!confirm('هل تريد حذف هذا المشروع نهائياً؟'))return;const {error}=await supabase.from('projects').delete().eq('id',p.id);if(error)alert('تعذر حذف المشروع');else loadProjects();};
+    actions.append(toggle,del);item.append(actions);$('projectList').append(item);
+  });
+}
+$('projectForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const title={ar:$('titleAr').value.trim(),fr:$('titleFr').value.trim(),en:$('titleEn').value.trim()};
+  const description={ar:$('descAr').value.trim(),fr:$('descFr').value.trim(),en:$('descEn').value.trim()};
+  const row={title,description,project_url:$('projectUrl').value.trim()||null,image_url:$('imageUrl').value.trim()||null,is_published:$('published').checked,display_order:Number($('displayOrder').value)||0};
+  const {error}=await supabase.from('projects').insert(row);
+  if(error){showStatus('projectStatus','تعذر حفظ المشروع.','error');return;}
+  $('projectForm').reset();$('displayOrder').value='0';showStatus('projectStatus','تم حفظ المشروع.','success');await loadProjects();
+});
+
+async function loadReviews(){
+  const {data,error}=await supabase.from('reviews').select('*').order('created_at',{ascending:false});
+  if(error){$('reviewList').textContent='تعذر تحميل التقييمات.';return;}
+  $('reviewList').innerHTML='';
+  if(!data.length){$('reviewList').textContent='لا توجد تقييمات بعد.';return;}
+  data.forEach(r=>{
+    const item=document.createElement('div');item.className='item';
+    const top=document.createElement('div');top.className='row';
+    const name=document.createElement('strong');name.textContent=(r.client_name||'عميل')+' · '+r.rating+'/5';
+    const state=document.createElement('span');state.className='pill';state.textContent=r.is_approved?'معتمد':'بانتظار الموافقة';top.append(name,state);item.append(top);
+    const body=document.createElement('p');body.textContent=r.review_text||'';body.style.margin='8px 0';item.append(body);
+    const actions=document.createElement('div');actions.className='actions';
+    const approve=document.createElement('button');approve.textContent=r.is_approved?'إلغاء الاعتماد':'اعتماد';approve.className='secondary';
+    approve.onclick=async()=>{const {error}=await supabase.from('reviews').update({is_approved:!r.is_approved}).eq('id',r.id);if(error)alert('تعذر تحديث التقييم');else loadReviews();};
+    const del=document.createElement('button');del.textContent='حذف';del.className='danger';
+    del.onclick=async()=>{if(!confirm('هل تريد حذف التقييم؟'))return;const {error}=await supabase.from('reviews').delete().eq('id',r.id);if(error)alert('تعذر حذف التقييم');else loadReviews();};
+    actions.append(approve,del);item.append(actions);$('reviewList').append(item);
+  });
+}
+async function loadSettings(){
+  const {data,error}=await supabase.from('site_settings').select('default_theme').eq('id',1).maybeSingle();
+  if(!error&&data)$('theme').value=data.default_theme;
+}
+$('saveSettings').addEventListener('click',async()=>{
+  const {error}=await supabase.from('site_settings').upsert({id:1,default_theme:$('theme').value,updated_at:new Date().toISOString()});
+  showStatus('settingsStatus',error?'تعذر حفظ الإعدادات.':'تم حفظ الإعدادات. ',error?'error':'success');
+});
+await verifyOwner();
+</script>
+</body>
+</html>
