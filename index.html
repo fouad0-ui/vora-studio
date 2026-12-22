@@ -252,6 +252,29 @@ const supabase=createClient('https://yfqngzqmyvtiphgylecu.supabase.co','sb_publi
 const $=id=>document.getElementById(id);
 const lang=()=> $('language').value;
 const safe=(v)=>String(v??'');
+function getVisitorId(){
+ try{
+  let id=localStorage.getItem('vora-visitor-id');
+  if(!id){
+   id=crypto.randomUUID();
+   localStorage.setItem('vora-visitor-id',id);
+  }
+  return id;
+ }catch(e){return null;}
+}
+async function trackVisit(){
+ const visitorId=getVisitorId();
+ if(!visitorId)return;
+ let referrerHost=null;
+ try{if(document.referrer)referrerHost=new URL(document.referrer).hostname.slice(0,255);}catch(e){}
+ const {error}=await supabase.from('site_visits').insert({
+  visitor_id:visitorId,
+  page_path:(location.pathname||'/').slice(0,200),
+  referrer_host:referrerHost
+ });
+ if(error)console.warn('VORA analytics event was not recorded.');
+}
+trackVisit();
 function addText(parent,tag,txt,cls){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt;parent.append(el);return el;}
 async function loadPublicContent(){
  const [reviews,settings]=await Promise.all([
