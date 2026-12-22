@@ -96,7 +96,6 @@ footer a{color:var(--accent);text-decoration:none}
   <nav>
     <a href="#home" data-i="home">الرئيسية</a>
     <a href="#services" data-i="services">خدماتنا</a>
-    <a href="#work" data-i="work">أعمالنا</a>
     <a href="#reviews" data-i="reviews">التقييمات</a>
     <a href="#contact" data-i="contact">تواصل معنا</a>
   </nav>
@@ -141,32 +140,6 @@ footer a{color:var(--accent);text-decoration:none}
   </div>
 </section>
 
-<section id="work">
-  <div class="section-intro">
-    <div class="eyebrow">OUR PORTFOLIO</div>
-    <h2 data-i="workTitle">أعمالنا</h2>
-    <p data-i="workDesc">نماذج توضح أسلوبنا في التصميم والتنفيذ.</p>
-  </div>
-  <div id="liveProjects" class="grid"></div>
-  <div class="grid">
-    <article class="card">
-      <div class="demo">PROJECT 01</div>
-      <h3 data-i="demo1">نموذج موقع تجاري</h3>
-      <p data-i="demoDesc">تصميم تجريبي لعرض الإمكانيات.</p>
-      <div class="tag" data-i="experimental">مشروع تجريبي</div>
-    </article>
-    <article class="card">
-      <div class="demo">PROJECT 02</div>
-      <h3 data-i="demo2">نموذج صفحة خدمات</h3>
-      <p data-i="demoDesc2">تصميم تجريبي لعرض الإمكانيات.</p>
-      <div class="tag" data-i="experimental">مشروع تجريبي</div>
-    </article>
-  </div>
-  <div style="margin-top:35px">
-    <h3 data-i="realTitle">الأعمال المعتمدة</h3>
-    <p data-i="realDesc">ستظهر هنا المشاريع الحقيقية بعد اعتمادها.</p>
-  </div>
-</section>
 
 <section id="reviews">
   <div class="section-intro">
@@ -217,49 +190,37 @@ footer a{color:var(--accent);text-decoration:none}
 <script>
 const translations = {
 ar:{
-home:"الرئيسية",services:"خدماتنا",work:"أعمالنا",reviews:"التقييمات",contact:"تواصل معنا",
+home:"الرئيسية",services:"خدماتنا",reviews:"التقييمات",contact:"تواصل معنا",
 headline:"حضورك الرقمي،<br>مصمم ليترك انطباعاً.",
 subtitle:"نصمم تجارب رقمية احترافية تساعد علامتك التجارية على الظهور بصورة مميزة وبناء الثقة مع عملائك.",
 discover:"اكتشف خدماتنا",servicesTitle:"خدماتنا",servicesDesc:"حلول رقمية مصممة لتطوير حضور أعمالك.",
 s1:"تصميم المواقع",sd1:"مواقع احترافية ومتجاوبة تعكس هوية نشاطك التجاري.",
 s2:"الحضور الرقمي",sd2:"تحسين طريقة تقديم علامتك التجارية عبر الإنترنت.",
 s3:"تجربة المستخدم",sd3:"واجهات واضحة وسهلة الاستخدام على مختلف الأجهزة.",
-workTitle:"أعمالنا",workDesc:"نماذج توضح أسلوبنا في التصميم والتنفيذ.",
-demo1:"نموذج موقع تجاري",demo2:"نموذج صفحة خدمات",
-demoDesc:"تصميم تجريبي لعرض الإمكانيات.",demoDesc2:"تصميم تجريبي لعرض الإمكانيات.",
-experimental:"مشروع تجريبي",realTitle:"الأعمال المعتمدة",realDesc:"ستظهر هنا المشاريع الحقيقية بعد اعتمادها.",
 reviewsTitle:"آراء العملاء",reviewsDesc:"نقدّر ثقة عملائنا ومشاركتهم تجاربهم.",
 shareTitle:"شاركنا تجربتك",shareDesc:"يمكنك تقديم شهادتك بلغتك الأصلية.",
 submit:"إرسال الشهادة",contactTitle:"لنعمل معاً",contactDesc:"هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟"
 },
 fr:{
-home:"Accueil",services:"Services",work:"Réalisations",reviews:"Avis",contact:"Contact",
+home:"الرئيسية",services:"خدماتنا",reviews:"Avis",contact:"Contact",
 headline:"Votre présence numérique,<br>conçue pour impressionner.",
 subtitle:"Nous créons des expériences numériques professionnelles pour valoriser votre marque et renforcer la confiance de vos clients.",
 discover:"Découvrir nos services",servicesTitle:"Nos services",servicesDesc:"Des solutions numériques pour développer votre activité.",
 s1:"Création de sites web",sd1:"Des sites professionnels et adaptés à tous les écrans.",
 s2:"Présence numérique",sd2:"Améliorez la présentation de votre marque en ligne.",
 s3:"Expérience utilisateur",sd3:"Des interfaces simples et intuitives.",
-workTitle:"Nos réalisations",workDesc:"Découvrez notre approche du design.",
-demo1:"Site commercial",demo2:"Page de services",
-demoDesc:"Projet de démonstration.",demoDesc2:"Projet de démonstration.",
-experimental:"Projet expérimental",realTitle:"Projets validés",realDesc:"Les projets réels apparaîtront ici.",
 reviewsTitle:"Avis clients",reviewsDesc:"La confiance de nos clients compte.",
 shareTitle:"Partagez votre expérience",shareDesc:"Rédigez votre avis dans votre langue.",
 submit:"Envoyer l'avis",contactTitle:"Travaillons ensemble",contactDesc:"Vous souhaitez développer votre présence en ligne ?"
 },
 en:{
-home:"Home",services:"Services",work:"Portfolio",reviews:"Reviews",contact:"Contact",
+home:"الرئيسية",services:"خدماتنا",reviews:"Reviews",contact:"Contact",
 headline:"Digital Presence,<br>Designed to Impress.",
 subtitle:"We create professional digital experiences that elevate your brand and build trust with your customers.",
 discover:"Explore our services",servicesTitle:"Our Services",servicesDesc:"Digital solutions designed to grow your business.",
 s1:"Website Design",sd1:"Professional responsive websites for your business.",
 s2:"Digital Presence",sd2:"Improve how your brand appears online.",
 s3:"User Experience",sd3:"Clear and easy-to-use interfaces.",
-workTitle:"Our Portfolio",workDesc:"Discover our approach to design.",
-demo1:"Business Website",demo2:"Services Page",
-demoDesc:"Demonstration project.",demoDesc2:"Demonstration project.",
-experimental:"Experimental project",realTitle:"Approved Projects",realDesc:"Real projects will appear here.",
 reviewsTitle:"Client Reviews",reviewsDesc:"We value our clients' trust and feedback.",
 shareTitle:"Share Your Experience",shareDesc:"Submit your review in your original language.",
 submit:"Submit Review",contactTitle:"Let's Work Together",contactDesc:"Ready to improve your digital presence?"
@@ -293,21 +254,10 @@ const lang=()=> $('language').value;
 const safe=(v)=>String(v??'');
 function addText(parent,tag,txt,cls){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt;parent.append(el);return el;}
 async function loadPublicContent(){
- const [projects,reviews,settings]=await Promise.all([
-  supabase.from('projects').select('id,title,description,project_url,image_url,display_order').eq('is_published',true).order('display_order',{ascending:true}),
+ const [reviews,settings]=await Promise.all([
   supabase.from('reviews').select('id,client_name,original_language,review_text,rating').eq('is_approved',true).order('created_at',{ascending:false}).limit(12),
   supabase.from('site_settings').select('default_theme').eq('id',1).maybeSingle()
  ]);
- const projectRoot=$('liveProjects');projectRoot.innerHTML='';
- if(!projects.error) (projects.data||[]).forEach(p=>{
-  const card=document.createElement('article');card.className='card';
-  if(p.image_url){const img=document.createElement('img');img.src=p.image_url;img.alt='';img.loading='lazy';img.style='width:100%;max-height:210px;object-fit:cover;border-radius:6px;margin-bottom:12px';card.append(img);}
-  const title=typeof p.title==='object'?(p.title[lang()]||p.title.ar||p.title.en||''):safe(p.title);
-  const desc=typeof p.description==='object'?(p.description[lang()]||p.description.ar||p.description.en||''):safe(p.description);
-  addText(card,'h3',title);addText(card,'p',desc);
-  if(p.project_url){const a=document.createElement('a');a.href=p.project_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=lang()==='ar'?'عرض المشروع':lang()==='fr'?'Voir le projet':'View project';a.style='display:inline-block;margin-top:12px;color:var(--accent)';card.append(a);}
-  projectRoot.append(card);
- });
  const reviewRoot=$('liveReviews');reviewRoot.innerHTML='';
  if(!reviews.error)(reviews.data||[]).forEach(r=>{
   const card=document.createElement('article');card.className='card';
