@@ -239,6 +239,7 @@ function setLanguage(lang){
 const t=translations[lang];
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.getElementById("themeToggle").setAttribute("aria-label",lang==="ar"?"تبديل المظهر":lang==="fr"?"Changer le thème":"Toggle theme");
 document.querySelectorAll("[data-i]").forEach(el=>{
 const value=t[el.dataset.i];
 if(value) el.innerHTML=value;
@@ -307,6 +308,8 @@ function applyTheme(theme){
  document.documentElement.style.setProperty('--muted',light?'#5f5d60':'#a5a3aa');
  document.documentElement.style.setProperty('--accent','#b18b52');
  document.body.style.background='var(--bg)';document.body.style.color='var(--text)';
+ const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=light?'#f5f4f1':'#101014';
+ $('themeToggle').setAttribute('aria-pressed',String(light));
  document.querySelectorAll('input,textarea,select').forEach(el=>{el.style.color='var(--text)';el.style.background='var(--surface)';});
  $('themeToggle').dataset.theme=theme;
 }
