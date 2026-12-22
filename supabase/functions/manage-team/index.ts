@@ -90,8 +90,50 @@ Deno.serve(async (req: Request) => {
         redirectTo: "https://fouad0-ui.github.io/vora-studio/admin.html",
         data: { vora_invite_pending: true },
       });
+
       if (inviteError || !invited.user) {
-        return json({ error: inviteError?.message ?? "Invitation could not be created." }, 400, origin);
+        const alreadyRegistered = /already registered|already exists|user already/i.test(inviteError?.message ?? "");
+        if (!alreadyRegistered) {
+          return json({ error: inviteError?.message ?? "Invitation could not be created." }, 400, origin);
+        }
+
+        const { data: listed, error: listError } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+        if (listError) throw listError;
+        const existingUser = listed.users.find((candidate) => candidate.email?.toLowerCase() === email);
+        if (!existingUser) {
+          return json({ error: "An account already exists for this email, but it could not be located." }, 409, origin);
+        }
+        if (!existingUser.email_confirmed_at) {
+          return json({ error: "This account exists but its email is not confirmed. Confirm the email before granting team access." }, 409, origin);
+        }
+
+        const { data: existingProfile, error: existingProfileError } = await admin
+          .from("profiles").select("role").eq("id", existingUser.id).maybeSingle();
+        if (existingProfileError) throw existingProfileError;
+        if (!existingProfile || existingProfile.role === "owner") {
+          return json({ error: "This account cannot be added with the selected team role." }, 400, origin);
+        }
+
+        const previousRole = existingProfile.role;
+        const { error: profileUpdateError } = await admin
+          .from("profiles").update({ role }).eq("id", existingUser.id);
+        if (profileUpdateError) throw profileUpdateError;
+
+        const { error: memberUpsertError } = await admin.from("team_members").upsert({
+          user_id: existingUser.id,
+          role,
+          invited_by: userData.user.id,
+        }, { onConflict: "user_id" });
+        if (memberUpsertError) {
+          await admin.from("profiles").update({ role: previousRole }).eq("id", existingUser.id);
+          throw memberUpsertError;
+        }
+
+        return json({
+          success: true,
+          existing_account: true,
+          message: "Existing account added to the team.",
+        }, 200, origin);
       }
 
       const invitedUserId = invited.user.id;
