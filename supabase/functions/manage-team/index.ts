@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const authHeader = req.headers.get("authorization") ?? "";
-    const token = authHeader.replace(/^Bearer\\s+/i, "");
+    const token = authHeader.replace(/^Bearer\s+/i, "");
     if (!token || token === authHeader) return json({ error: "Authentication required." }, 401, origin);
 
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
@@ -79,7 +79,7 @@ Deno.serve(async (req: Request) => {
     if (action === "invite") {
       const email = String(body.email ?? "").trim().toLowerCase();
       const role = String(body.role ?? "");
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({ error: "Enter a valid email address." }, 400, origin);
       }
       if (role !== "admin" && role !== "editor") {
