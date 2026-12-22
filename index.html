@@ -315,6 +315,7 @@ async function loadPublicContent(){
   addText(card,'p',r.review_text);reviewRoot.append(card);
  });
  if(settings.data?.default_theme)applyTheme(settings.data.default_theme);
+ try{const saved=localStorage.getItem('vora-theme');if(saved==='light'||saved==='dark')applyTheme(saved);}catch(e){}
 }
 function applyTheme(theme){
  const light=theme==='light';
