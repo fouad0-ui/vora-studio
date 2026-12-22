@@ -22,7 +22,7 @@ body{
 }
 header{
   position:sticky;top:0;z-index:10;
-  background:#101014ed;border-bottom:1px solid #ffffff12;
+  background:var(--bg);border-bottom:1px solid #ffffff12;
   padding:18px 7%;display:flex;justify-content:space-between;
   align-items:center;gap:20px;flex-wrap:wrap;
 }
@@ -32,7 +32,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--accent)}
 select{
-  background:var(--surface);color:white;border:1px solid #444;
+  background:var(--surface);color:var(--text);border:1px solid #444;
   padding:9px;border-radius:6px;
 }
 section{padding:90px 8%;scroll-margin-top:80px}
@@ -211,6 +211,7 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="logo">VORA<span>.</span></div>
   <p>Digital Presence, Designed to Impress.</p>
   <p>© <span id="year"></span> VORA Studio</p>
+  <p style="margin-top:10px"><a href="./admin.html">دخول المالك</a></p>
 </footer>
 
 <script>
