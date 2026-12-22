@@ -204,7 +204,7 @@ async function loadTeam(){
  members.forEach(member=>{
   const item=document.createElement('div');item.className='item';
   const top=document.createElement('div');top.className='row';
-  const label=document.createElement('strong');label.textContent=(member.full_name||member.email||member.user_id)+' · '+member.role;
+  const label=document.createElement('strong');label.textContent=(member.full_name||member.email||member.user_id)+' · '+(member.role==='admin'?tAdmin('adminRole'):tAdmin('editorRole'));
   const status=document.createElement('span');status.className='pill';status.textContent=member.email_confirmed?tAdmin('active'):tAdmin('pendingEmail');
   top.append(label,status);item.append(top);
   if(member.email){const email=document.createElement('p');email.className='muted small';email.textContent=member.email;item.append(email);}
