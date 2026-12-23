@@ -8,7 +8,7 @@ const SECRET_KEY = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY
 const APP_ID = Deno.env.get("INSTAGRAM_APP_ID") ?? "";
 const APP_SECRET = Deno.env.get("INSTAGRAM_APP_SECRET") ?? "";
 const REDIRECT_URI = Deno.env.get("INSTAGRAM_REDIRECT_URI") ?? "";
-const TOKEN_KEY_B64 = Deno.env.get("INSTAGRAM_TOKEN_ENCRYPTION_KEY") ?? "";
+
 const API_VERSION = Deno.env.get("INSTAGRAM_GRAPH_API_VERSION") ?? "v27.0";
 const SITE_URL = "https://fouad0-ui.github.io/vora-studio/admin.html";
 const ALLOWED_ORIGINS = new Set(["https://fouad0-ui.github.io", "http://localhost:5500", "http://127.0.0.1:5500"]);
@@ -25,14 +25,11 @@ const redirect = (status: string) => Response.redirect(new URL(`?instagram=${enc
 const admin = () => createClient(SUPABASE_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const configured = () => Boolean(SUPABASE_URL && PUBLISHABLE_KEY && SECRET_KEY && APP_ID && APP_SECRET && REDIRECT_URI && TOKEN_KEY_B64);
 
-function decodeKey(value: string): Uint8Array {
-  const raw = atob(value);
-  const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
-  if (bytes.length !== 32) throw new Error("INSTAGRAM_TOKEN_ENCRYPTION_KEY must be base64 for exactly 32 bytes.");
-  return bytes;
-}
 async function cryptoKey() {
-  return crypto.subtle.importKey("raw", decodeKey(TOKEN_KEY_B64), { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+  // Derive a dedicated AES-256 key from the private Meta app secret.
+  // The app secret never leaves this Edge Function and is never returned to the browser.
+  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(APP_SECRET));
+  return crypto.subtle.importKey("raw", material, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
 }
 async function encryptToken(token: string) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -183,10 +180,29 @@ Deno.serve(async (req: Request) => {
         .select("instagram_user_id,token_ciphertext,token_iv,token_expires_at").eq("id", true).maybeSingle();
       if (error) throw error;
       if (!connection) return json({ error: "Instagram account is not connected." }, 404, origin);
-      if (new Date(connection.token_expires_at).getTime() < Date.now() + 86400000) {
-        return json({ error: "Instagram access token is expired or expires soon. Reconnect the account." }, 401, origin);
+      let token = await decryptToken(connection.token_ciphertext, connection.token_iv);
+      let tokenExpiresAt = new Date(connection.token_expires_at).getTime();
+      if (tokenExpiresAt <= Date.now()) {
+        return json({ error: "Instagram access token expired. Reconnect the account." }, 401, origin);
       }
-      const token = await decryptToken(connection.token_ciphertext, connection.token_iv);
+      if (tokenExpiresAt < Date.now() + 10 * 86400000) {
+        const refreshUrl = new URL("https://graph.instagram.com/refresh_access_token");
+        refreshUrl.searchParams.set("grant_type", "ig_refresh_token");
+        refreshUrl.searchParams.set("access_token", token);
+        const refreshResponse = await fetch(refreshUrl);
+        const refreshData = await refreshResponse.json().catch(() => ({}));
+        if (!refreshResponse.ok || !refreshData.access_token) {
+          return json({ error: "Instagram token refresh failed. Reconnect the account." }, 401, origin);
+        }
+        token = refreshData.access_token;
+        tokenExpiresAt = Date.now() + Number(refreshData.expires_in ?? 5184000) * 1000;
+        const encrypted = await encryptToken(token);
+        const { error: tokenUpdateError } = await db.from("instagram_private.connections").update({
+          token_ciphertext: encrypted.ciphertext, token_iv: encrypted.iv,
+          token_expires_at: new Date(tokenExpiresAt).toISOString(), updated_at: new Date().toISOString(),
+        }).eq("id", true);
+        if (tokenUpdateError) throw tokenUpdateError;
+      }
       const [accountInsights, mediaPage] = await Promise.all([
         fetchInsights(connection.instagram_user_id, token, ["reach", "profile_views", "total_interactions", "views", "follower_count"]),
         graph("me/media?fields=id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count&limit=50", token),
@@ -201,7 +217,7 @@ Deno.serve(async (req: Request) => {
       const metrics = Object.fromEntries((accountInsights.data ?? []).map((item: { name: string; values?: { value: number }[] }) => [item.name, item.values?.[0]?.value ?? null]));
       const followers = metrics.follower_count ?? null;
       const { error: updateError } = await db.from("instagram_private.connections").update({
-        followers_count: followers, media_count: mediaPage.data?.length ?? null,
+        followers_count: followers,
         last_synced_at: new Date().toISOString(), updated_at: new Date().toISOString(),
       }).eq("id", true);
       if (updateError) throw updateError;
