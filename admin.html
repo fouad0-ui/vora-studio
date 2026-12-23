@@ -182,14 +182,14 @@ async function loadAnalytics(){
  const classifyLegacySource=host=>{
   if(!host)return 'Direct';
   const h=String(host).toLowerCase();
-  if(/(^|\\.)instagram\\.com$/.test(h))return 'Instagram';
-  if(/(^|\\.)facebook\\.com$/.test(h)||/(^|\\.)fb\\.com$/.test(h))return 'Facebook';
-  if(/(^|\\.)tiktok\\.com$/.test(h))return 'TikTok';
-  if(/(^|\\.)youtube\\.com$/.test(h)||/(^|\\.)youtu\\.be$/.test(h))return 'YouTube';
-  if(/(^|\\.)google\\./.test(h))return 'Google';
-  if(/(^|\\.)linkedin\\.com$/.test(h))return 'LinkedIn';
-  if(/(^|\\.)x\\.com$/.test(h)||/(^|\\.)twitter\\.com$/.test(h))return 'X';
-  if(/(^|\\.)whatsapp\\.com$/.test(h)||/(^|\\.)wa\\.me$/.test(h))return 'WhatsApp';
+  if(/(^|\.)instagram\.com$/.test(h))return 'Instagram';
+  if(/(^|\.)facebook\.com$/.test(h)||/(^|\.)fb\.com$/.test(h))return 'Facebook';
+  if(/(^|\.)tiktok\.com$/.test(h))return 'TikTok';
+  if(/(^|\.)youtube\.com$/.test(h)||/(^|\.)youtu\.be$/.test(h))return 'YouTube';
+  if(/(^|\.)google\./.test(h))return 'Google';
+  if(/(^|\.)linkedin\.com$/.test(h))return 'LinkedIn';
+  if(/(^|\.)x\.com$/.test(h)||/(^|\.)twitter\.com$/.test(h))return 'X';
+  if(/(^|\.)whatsapp\.com$/.test(h)||/(^|\.)wa\.me$/.test(h))return 'WhatsApp';
   return host;
  };
  data.forEach(v=>{
