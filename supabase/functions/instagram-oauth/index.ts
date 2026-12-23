@@ -5,10 +5,10 @@ const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? 
 const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
 const PUBLISHABLE_KEY = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const SECRET_KEY = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const META_APP_ID = Deno.env.get("META_APP_ID") ?? "";
+const META_APP_ID = "3006397769758941";
 const META_APP_SECRET = Deno.env.get("META_APP_SECRET") ?? "";
-const META_LOGIN_URL = Deno.env.get("META_LOGIN_URL") ?? "";
-const META_REDIRECT_URI = Deno.env.get("META_REDIRECT_URI") ?? "";
+const META_CONFIG_ID = "1133335963003657";
+const META_REDIRECT_URI = "https://yfqngzqmyvtiphgylecu.supabase.co/functions/v1/instagram-oauth";
 const API_VERSION = Deno.env.get("META_GRAPH_API_VERSION") ?? "v27.0";
 const SITE_URL = "https://fouad0-ui.github.io/vora-studio/admin.html";
 const ALLOWED_ORIGINS = new Set(["https://fouad0-ui.github.io", "http://localhost:5500", "http://127.0.0.1:5500"]);
@@ -23,7 +23,7 @@ const json = (body: unknown, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(origin), "Content-Type": "application/json" } });
 const redirect = (status: string) => Response.redirect(new URL(`?instagram=${encodeURIComponent(status)}`, SITE_URL), 303);
 const admin = () => createClient(SUPABASE_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-const configured = () => Boolean(SUPABASE_URL && PUBLISHABLE_KEY && SECRET_KEY && META_APP_ID && META_APP_SECRET && META_LOGIN_URL && META_REDIRECT_URI);
+const configured = () => Boolean(SUPABASE_URL && PUBLISHABLE_KEY && SECRET_KEY && META_APP_SECRET);
 
 async function cryptoKey() {
   const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(META_APP_SECRET));
@@ -45,7 +45,7 @@ async function hashState(value: string) {
 }
 async function requireOwner(req: Request) {
   const auth = req.headers.get("authorization") ?? "";
-  const token = auth.match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = auth.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) throw new Response("Authentication required.", { status: 401 });
   const userClient = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -154,7 +154,11 @@ Deno.serve(async (req: Request) => {
         expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
       });
       if (error) throw error;
-      const authUrl = new URL(META_LOGIN_URL);
+      const authUrl = new URL("https://www.facebook.com/dialog/oauth");
+      authUrl.searchParams.set("client_id", META_APP_ID);
+      authUrl.searchParams.set("config_id", META_CONFIG_ID);
+      authUrl.searchParams.set("display", "popup");
+      authUrl.searchParams.set("override_default_response_type", "true");
       authUrl.searchParams.set("state", state);
       authUrl.searchParams.set("redirect_uri", META_REDIRECT_URI);
       authUrl.searchParams.set("response_type", "code");
