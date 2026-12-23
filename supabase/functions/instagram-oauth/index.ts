@@ -111,6 +111,10 @@ Deno.serve(async (req: Request) => {
         .update({ consumed_at: new Date().toISOString() }).eq("state_hash", stateHash).is("consumed_at", null)
         .gt("expires_at", new Date().toISOString()).select("user_id");
       if (consumeError || !consumed?.length) return redirect("invalid_state");
+      if (consumed[0].user_id !== pending.user_id) return redirect("invalid_state");
+      const { data: callbackProfile, error: callbackProfileError } = await db.from("profiles")
+        .select("role").eq("id", pending.user_id).maybeSingle();
+      if (callbackProfileError || callbackProfile?.role !== "owner") return redirect("owner_access_revoked");
 
       const tokenData = await exchangeCode(code);
       const token = String(tokenData.access_token);
