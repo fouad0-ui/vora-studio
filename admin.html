@@ -63,15 +63,12 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
     </section>
 
     <section id="tab-settings" class="panel hidden">
-<h2 data-i="siteSettings">إعدادات الموقع</h2><p class="muted small">تحكم في محتوى الموقع وروابطه وأقسامه. تحفظ التغييرات في قاعدة البيانات وتظهر دون إعادة نشر.</p>
-<h3>الهوية والمظهر</h3><label for="brandName">اسم العلامة التجارية</label><input id="brandName" maxlength="40">
-<label for="theme" data-i="defaultTheme">المظهر الافتراضي</label><select id="theme"><option value="dark" data-i="darkTheme">داكن</option><option value="light" data-i="lightTheme">فاتح</option></select>
-<h3>محتوى الموقع — العربية والفرنسية والإنجليزية</h3><h4>نص الشعار أسفل الموقع</h4><label for="taglineAR">العربية</label><input id="taglineAR" maxlength="180"><label for="taglineFR">Français</label><input id="taglineFR" maxlength="180"><label for="taglineEN">English</label><input id="taglineEN" maxlength="180"><h4>العنوان الرئيسي</h4><label for="heroTitleAR">العربية</label><textarea id="heroTitleAR" rows="2" maxlength="500"></textarea><label for="heroTitleFR">Français</label><textarea id="heroTitleFR" rows="2" maxlength="500"></textarea><label for="heroTitleEN">English</label><textarea id="heroTitleEN" rows="2" maxlength="500"></textarea><h4>وصف القسم الرئيسي</h4><label for="heroSubtitleAR">العربية</label><textarea id="heroSubtitleAR" rows="2" maxlength="500"></textarea><label for="heroSubtitleFR">Français</label><textarea id="heroSubtitleFR" rows="2" maxlength="500"></textarea><label for="heroSubtitleEN">English</label><textarea id="heroSubtitleEN" rows="2" maxlength="500"></textarea><h4>نص الزر الرئيسي</h4><label for="heroButtonAR">العربية</label><input id="heroButtonAR" maxlength="180"><label for="heroButtonFR">Français</label><input id="heroButtonFR" maxlength="180"><label for="heroButtonEN">English</label><input id="heroButtonEN" maxlength="180"><h4>العنوان الصغير للخدمات</h4><label for="servicesEyebrowAR">العربية</label><input id="servicesEyebrowAR" maxlength="180"><label for="servicesEyebrowFR">Français</label><input id="servicesEyebrowFR" maxlength="180"><label for="servicesEyebrowEN">English</label><input id="servicesEyebrowEN" maxlength="180"><h4>عنوان الخدمات</h4><label for="servicesTitleAR">العربية</label><input id="servicesTitleAR" maxlength="180"><label for="servicesTitleFR">Français</label><input id="servicesTitleFR" maxlength="180"><label for="servicesTitleEN">English</label><input id="servicesTitleEN" maxlength="180"><h4>وصف الخدمات</h4><label for="servicesDescAR">العربية</label><textarea id="servicesDescAR" rows="2" maxlength="500"></textarea><label for="servicesDescFR">Français</label><textarea id="servicesDescFR" rows="2" maxlength="500"></textarea><label for="servicesDescEN">English</label><textarea id="servicesDescEN" rows="2" maxlength="500"></textarea><h4>العنوان الصغير للتقييمات</h4><label for="reviewsEyebrowAR">العربية</label><input id="reviewsEyebrowAR" maxlength="180"><label for="reviewsEyebrowFR">Français</label><input id="reviewsEyebrowFR" maxlength="180"><label for="reviewsEyebrowEN">English</label><input id="reviewsEyebrowEN" maxlength="180"><h4>عنوان التقييمات</h4><label for="reviewsTitleAR">العربية</label><input id="reviewsTitleAR" maxlength="180"><label for="reviewsTitleFR">Français</label><input id="reviewsTitleFR" maxlength="180"><label for="reviewsTitleEN">English</label><input id="reviewsTitleEN" maxlength="180"><h4>وصف التقييمات</h4><label for="reviewsDescAR">العربية</label><textarea id="reviewsDescAR" rows="2" maxlength="500"></textarea><label for="reviewsDescFR">Français</label><textarea id="reviewsDescFR" rows="2" maxlength="500"></textarea><label for="reviewsDescEN">English</label><textarea id="reviewsDescEN" rows="2" maxlength="500"></textarea><h4>العنوان الصغير للتواصل</h4><label for="contactEyebrowAR">العربية</label><input id="contactEyebrowAR" maxlength="180"><label for="contactEyebrowFR">Français</label><input id="contactEyebrowFR" maxlength="180"><label for="contactEyebrowEN">English</label><input id="contactEyebrowEN" maxlength="180"><h4>عنوان التواصل</h4><label for="contactTitleAR">العربية</label><input id="contactTitleAR" maxlength="180"><label for="contactTitleFR">Français</label><input id="contactTitleFR" maxlength="180"><label for="contactTitleEN">English</label><input id="contactTitleEN" maxlength="180"><h4>وصف التواصل</h4><label for="contactDescAR">العربية</label><textarea id="contactDescAR" rows="2" maxlength="500"></textarea><label for="contactDescFR">Français</label><textarea id="contactDescFR" rows="2" maxlength="500"></textarea><label for="contactDescEN">English</label><textarea id="contactDescEN" rows="2" maxlength="500"></textarea><h4>نص زر التواصل</h4><label for="contactButtonAR">العربية</label><input id="contactButtonAR" maxlength="180"><label for="contactButtonFR">Français</label><input id="contactButtonFR" maxlength="180"><label for="contactButtonEN">English</label><input id="contactButtonEN" maxlength="180">
-<h3>التواصل</h3><label for="contactUrl">رابط التواصل (HTTPS)</label><input id="contactUrl" type="url" maxlength="500" placeholder="https://www.instagram.com/vora.studio_11/">
-<label for="contactHandle">اسم الحساب أو جهة التواصل</label><input id="contactHandle" maxlength="100" placeholder="@vora.studio_11">
-<label for="heroButtonTarget">وجهة الزر الرئيسي</label><select id="heroButtonTarget"><option value="services">قسم الخدمات</option><option value="contact">قسم التواصل</option></select>
-<h3>إظهار وإخفاء الأقسام</h3><label><input id="showServices" type="checkbox" checked> إظهار قسم الخدمات</label><label><input id="showReviews" type="checkbox" checked> إظهار قسم التقييمات</label><label><input id="showReviewForm" type="checkbox" checked> إظهار نموذج إرسال التقييم</label><label><input id="showContact" type="checkbox" checked> إظهار قسم التواصل</label>
-<div class="actions"><button id="saveSettings" data-i="saveSettings">حفظ الإعدادات</button></div><p id="settingsStatus" class="status" role="status"></p></section>
+      <h2 data-i="siteSettings">إعدادات الموقع</h2>
+      <label for="theme" data-i="defaultTheme">المظهر الافتراضي</label>
+      <select id="theme"><option value="dark" data-i="darkTheme">داكن</option><option value="light" data-i="lightTheme">فاتح</option></select>
+      <div class="actions"><button id="saveSettings" data-i="saveSettings">حفظ الإعدادات</button></div>
+      <p id="settingsStatus" class="status" role="status"></p>
+    </section>
     <section id="tab-team" class="panel hidden">
   <h2 data-i="teamTitle">إدارة المسؤولين</h2>
   <p class="muted small" data-i="teamNote">أرسل دعوة بالبريد الإلكتروني وحدد صلاحية المسؤول أو المحرر.</p>
@@ -285,29 +282,14 @@ $('serviceForm').addEventListener('submit',async e=>{
  resetServiceForm();showStatus('serviceStatus',editing?tAdmin('serviceUpdated'):tAdmin('serviceAdded'),'success');await loadServices();
 });
 
-const localizedSettingKeys=["tagline","heroTitle","heroSubtitle","heroButton","servicesEyebrow","servicesTitle","servicesDesc","reviewsEyebrow","reviewsTitle","reviewsDesc","contactEyebrow","contactTitle","contactDesc","contactButton"];
-function readSiteConfigForm(){
- const c={brandName:$('brandName').value.trim(),heroButtonTarget:$('heroButtonTarget').value,contactUrl:$('contactUrl').value.trim(),contactHandle:$('contactHandle').value.trim(),sections:{services:$('showServices').checked,reviews:$('showReviews').checked,reviewForm:$('showReviewForm').checked,contact:$('showContact').checked}};
- localizedSettingKeys.forEach(k=>{c[k]={ar:$($(k+'AR').id).value.trim(),fr:$($(k+'FR').id).value.trim(),en:$($(k+'EN').id).value.trim()};});return c;
-}
-function fillSiteConfigForm(c={}){
- $('brandName').value=c.brandName||'VORA';$('heroButtonTarget').value=c.heroButtonTarget==='contact'?'contact':'services';
- $('contactUrl').value=c.contactUrl||'https://www.instagram.com/vora.studio_11/';$('contactHandle').value=c.contactHandle||'@vora.studio_11';
- localizedSettingKeys.forEach(k=>{const v=c[k]||{};['AR','FR','EN'].forEach(l=>$($(k+l).id).value=v[l.toLowerCase()]||'');});
- const s=c.sections||{};$('showServices').checked=s.services!==false;$('showReviews').checked=s.reviews!==false;$('showReviewForm').checked=s.reviewForm!==false;$('showContact').checked=s.contact!==false;
-}
 async function loadSettings(){
- const {data,error}=await supabase.from('site_settings').select('default_theme,site_config').eq('id',1).maybeSingle();
- if(error){showStatus('settingsStatus','تعذر تحميل الإعدادات الحالية.','error');return;}
- if(data){$('theme').value=data.default_theme||'dark';fillSiteConfigForm(data.site_config||{});}
+  const {data,error}=await supabase.from('site_settings').select('default_theme').eq('id',1).maybeSingle();
+  if(!error&&data)$('theme').value=data.default_theme;
 }
 $('saveSettings').addEventListener('click',async()=>{
- if(currentRole!=='owner'){showStatus('settingsStatus','هذه العملية متاحة للمالك فقط.','error');return;}
- const c=readSiteConfigForm();
- try{if(c.contactUrl&&new URL(c.contactUrl).protocol!=='https:')throw Error();}catch(e){showStatus('settingsStatus','رابط التواصل غير صالح؛ استخدم رابط HTTPS.','error');return;}
- const btn=$('saveSettings');btn.disabled=true;
- const {error}=await supabase.from('site_settings').upsert({id:1,default_theme:$('theme').value,site_config:c,updated_at:new Date().toISOString()});
- btn.disabled=false;showStatus('settingsStatus',error?'فشل حفظ الإعدادات. تحقق من الاتصال والصلاحيات.':'تم حفظ الإعدادات. ستظهر التغييرات للزوار مباشرة.',error?'error':'success');
+  if(currentRole!=='owner')return;
+  const {error}=await supabase.from('site_settings').upsert({id:1,default_theme:$('theme').value,updated_at:new Date().toISOString()});
+  showStatus('settingsStatus',error?tAdmin('settingsFailed'):tAdmin('settingsSaved'),error?'error':'success');
 });
 await verifyOwner();
 </script>
