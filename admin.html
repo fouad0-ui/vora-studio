@@ -35,7 +35,6 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
     <div class="panel tabs">
   <button id="analyticsTabBtn" class="active" data-tab="analytics" data-i="analyticsTab">الإحصائيات</button>
   <button data-tab="reviews" data-i="reviewsTab">التقييمات</button>
-  <button id="servicesTabBtn" class="hidden" data-tab="services" data-i="servicesTab">إدارة الخدمات</button>
   <button id="settingsTabBtn" data-tab="settings" data-i="settingsTab">إعدادات الموقع</button>
   <button id="teamTabBtn" class="hidden" data-tab="team" data-i="teamTab">إدارة المسؤولين</button>
 </div>
@@ -52,11 +51,7 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
 </section>
 
 
-    <section id="tab-services" class="panel hidden"><h2 data-i="servicesManageTitle">إدارة الخدمات</h2><p class="muted small" data-i="servicesManageNote">أضف خدمة جديدة أو عدّل الخدمات الحالية واحذف ما لم تعد تحتاجه.</p><form id="serviceForm"><input id="serviceId" type="hidden"><div class="grid">
-<div><label for="serviceTitleAr" data-i="serviceTitleAr">اسم الخدمة بالعربية</label><input id="serviceTitleAr" required maxlength="120"></div><div><label for="serviceDescAr" data-i="serviceDescAr">وصف الخدمة بالعربية</label><textarea id="serviceDescAr" maxlength="500"></textarea></div>
-<div><label for="serviceTitleFr" data-i="serviceTitleFr">اسم الخدمة بالفرنسية</label><input id="serviceTitleFr" maxlength="120"></div><div><label for="serviceDescFr" data-i="serviceDescFr">وصف الخدمة بالفرنسية</label><textarea id="serviceDescFr" maxlength="500"></textarea></div>
-<div><label for="serviceTitleEn" data-i="serviceTitleEn">اسم الخدمة بالإنجليزية</label><input id="serviceTitleEn" maxlength="120"></div><div><label for="serviceDescEn" data-i="serviceDescEn">وصف الخدمة بالإنجليزية</label><textarea id="serviceDescEn" maxlength="500"></textarea></div>
-</div><div class="actions"><button id="addServiceBtn" type="submit" data-i="addService">إضافة الخدمة</button><button id="cancelServiceEdit" class="secondary hidden" type="button" data-i="cancelEdit">إلغاء التعديل</button></div><p id="serviceStatus" class="status" role="status" aria-live="polite"></p></form><h3 data-i="currentServices">الخدمات المضافة</h3><div id="serviceList" class="muted" data-i="loading">جارٍ التحميل…</div></section>
+
 <section id="tab-reviews" class="panel hidden">
       <h2 data-i="manageReviews">إدارة التقييمات</h2><p class="muted small" data-i="reviewApprovalNote">التقييم لا يظهر للعامة إلا بعد موافقتك.</p>
       <div id="reviewList" class="muted" data-i="loading">جارٍ التحميل…</div>
@@ -68,6 +63,20 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
       <select id="theme"><option value="dark" data-i="darkTheme">داكن</option><option value="light" data-i="lightTheme">فاتح</option></select>
       <div class="actions"><button id="saveSettings" data-i="saveSettings">حفظ الإعدادات</button></div>
       <p id="settingsStatus" class="status" role="status"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:26px 0">
+      <h2 data-i="servicesManageTitle">إدارة الخدمات</h2>
+      <p class="muted small" data-i="servicesManageNote">أضف خدمة جديدة أو عدّل الخدمات الحالية واحذف ما لم تعد تحتاجه.</p>
+      <form id="serviceForm"><input id="serviceId" type="hidden"><div class="grid">
+        <div><label for="serviceTitleAr" data-i="serviceTitleAr">اسم الخدمة بالعربية</label><input id="serviceTitleAr" required maxlength="120"></div>
+        <div><label for="serviceDescAr" data-i="serviceDescAr">وصف الخدمة بالعربية</label><textarea id="serviceDescAr" maxlength="500"></textarea></div>
+        <div><label for="serviceTitleFr" data-i="serviceTitleFr">اسم الخدمة بالفرنسية</label><input id="serviceTitleFr" maxlength="120"></div>
+        <div><label for="serviceDescFr" data-i="serviceDescFr">وصف الخدمة بالفرنسية</label><textarea id="serviceDescFr" maxlength="500"></textarea></div>
+        <div><label for="serviceTitleEn" data-i="serviceTitleEn">اسم الخدمة بالإنجليزية</label><input id="serviceTitleEn" maxlength="120"></div>
+        <div><label for="serviceDescEn" data-i="serviceDescEn">وصف الخدمة بالإنجليزية</label><textarea id="serviceDescEn" maxlength="500"></textarea></div>
+      </div>
+      <div class="actions"><button id="addServiceBtn" type="submit" data-i="addService">إضافة الخدمة</button><button id="cancelServiceEdit" class="secondary hidden" type="button" data-i="cancelEdit">إلغاء التعديل</button></div>
+      <p id="serviceStatus" class="status" role="status" aria-live="polite"></p></form>
+      <h3 data-i="currentServices">الخدمات الحالية</h3><div id="serviceList" class="muted" data-i="loading">جارٍ التحميل…</div>
     </section>
     <section id="tab-team" class="panel hidden">
   <h2 data-i="teamTitle">إدارة المسؤولين</h2>
@@ -112,10 +121,9 @@ async function verifyOwner(){
   $('analyticsTabBtn').classList.toggle('hidden',currentRole!=='owner');
   $('settingsTabBtn').classList.toggle('hidden',currentRole!=='owner');
   $('teamTabBtn').classList.toggle('hidden',currentRole!=='owner');
-  $('servicesTabBtn').classList.toggle('hidden',currentRole!=='owner');
   const firstTab=currentRole==='owner'?'analytics':'reviews';
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===firstTab));
-  ['analytics','reviews','settings','team','services'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==firstTab));
+  ['analytics','reviews','settings','team'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==firstTab));
   loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
   const jobs=[loadReviews()];
   if(currentRole==='owner')jobs.push(loadAnalytics(),loadSettings(),loadTeam(),loadServices());
@@ -134,7 +142,7 @@ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
-  ['analytics','reviews','settings','team','services'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
+  ['analytics','reviews','settings','team'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==btn.dataset.tab));
 }));
 
 
