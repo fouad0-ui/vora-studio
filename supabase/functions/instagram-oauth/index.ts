@@ -5,11 +5,11 @@ const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? 
 const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
 const PUBLISHABLE_KEY = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const SECRET_KEY = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const APP_ID = Deno.env.get("INSTAGRAM_APP_ID") ?? "";
-const APP_SECRET = Deno.env.get("INSTAGRAM_APP_SECRET") ?? "";
-const REDIRECT_URI = Deno.env.get("INSTAGRAM_REDIRECT_URI") ?? "";
-
-const API_VERSION = Deno.env.get("INSTAGRAM_GRAPH_API_VERSION") ?? "v27.0";
+const META_APP_ID = Deno.env.get("META_APP_ID") ?? "";
+const META_APP_SECRET = Deno.env.get("META_APP_SECRET") ?? "";
+const META_LOGIN_URL = Deno.env.get("META_LOGIN_URL") ?? "";
+const META_REDIRECT_URI = Deno.env.get("META_REDIRECT_URI") ?? "";
+const API_VERSION = Deno.env.get("META_GRAPH_API_VERSION") ?? "v27.0";
 const SITE_URL = "https://fouad0-ui.github.io/vora-studio/admin.html";
 const ALLOWED_ORIGINS = new Set(["https://fouad0-ui.github.io", "http://localhost:5500", "http://127.0.0.1:5500"]);
 
@@ -23,12 +23,10 @@ const json = (body: unknown, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(origin), "Content-Type": "application/json" } });
 const redirect = (status: string) => Response.redirect(new URL(`?instagram=${encodeURIComponent(status)}`, SITE_URL), 303);
 const admin = () => createClient(SUPABASE_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-const configured = () => Boolean(SUPABASE_URL && PUBLISHABLE_KEY && SECRET_KEY && APP_ID && APP_SECRET && REDIRECT_URI && TOKEN_KEY_B64);
+const configured = () => Boolean(SUPABASE_URL && PUBLISHABLE_KEY && SECRET_KEY && META_APP_ID && META_APP_SECRET && META_LOGIN_URL && META_REDIRECT_URI);
 
 async function cryptoKey() {
-  // Derive a dedicated AES-256 key from the private Meta app secret.
-  // The app secret never leaves this Edge Function and is never returned to the browser.
-  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(APP_SECRET));
+  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(META_APP_SECRET));
   return crypto.subtle.importKey("raw", material, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
 }
 async function encryptToken(token: string) {
@@ -47,7 +45,7 @@ async function hashState(value: string) {
 }
 async function requireOwner(req: Request) {
   const auth = req.headers.get("authorization") ?? "";
-  const token = auth.match(/^Bearer\s+(.+)$/i)?.[1];
+  const token = auth.match(/^Bearer\\s+(.+)$/i)?.[1];
   if (!token) throw new Response("Authentication required.", { status: 401 });
   const userClient = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -60,15 +58,15 @@ async function requireOwner(req: Request) {
   return data.user;
 }
 async function graph(path: string, token: string) {
-  const url = new URL(`https://graph.instagram.com/${API_VERSION}/${path}`);
+  const url = new URL(`https://graph.facebook.com/${API_VERSION}/${path}`);
   url.searchParams.set("access_token", token);
   const response = await fetch(url);
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.error) throw new Error(data.error?.message ?? `Instagram API request failed (${response.status}).`);
+  if (!response.ok || data.error) throw new Error(data.error?.message ?? `Meta Graph API request failed (${response.status}).`);
   return data;
 }
 async function fetchInsights(id: string, token: string, metrics: string[], period = "day") {
-  const url = new URL(`https://graph.instagram.com/${API_VERSION}/${id}/insights`);
+  const url = new URL(`https://graph.facebook.com/${API_VERSION}/${id}/insights`);
   url.searchParams.set("metric", metrics.join(","));
   url.searchParams.set("period", period);
   url.searchParams.set("access_token", token);
@@ -76,6 +74,17 @@ async function fetchInsights(id: string, token: string, metrics: string[], perio
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.error) return { error: data.error?.message ?? `Insights unavailable (${response.status}).`, data: [] };
   return { data: data.data ?? [] };
+}
+async function exchangeCode(code: string) {
+  const url = new URL(`https://graph.facebook.com/${API_VERSION}/oauth/access_token`);
+  url.searchParams.set("client_id", META_APP_ID);
+  url.searchParams.set("client_secret", META_APP_SECRET);
+  url.searchParams.set("redirect_uri", META_REDIRECT_URI);
+  url.searchParams.set("code", code);
+  const response = await fetch(url);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.access_token) throw new Error(data.error?.message ?? "Meta authorization code exchange failed.");
+  return data;
 }
 
 Deno.serve(async (req: Request) => {
@@ -103,43 +112,38 @@ Deno.serve(async (req: Request) => {
         .gt("expires_at", new Date().toISOString()).select("user_id");
       if (consumeError || !consumed?.length) return redirect("invalid_state");
 
-      const form = new FormData();
-      form.set("client_id", APP_ID); form.set("client_secret", APP_SECRET);
-      form.set("grant_type", "authorization_code"); form.set("redirect_uri", REDIRECT_URI); form.set("code", code);
-      const shortResponse = await fetch("https://api.instagram.com/oauth/access_token", { method: "POST", body: form });
-      const shortData = await shortResponse.json();
-      if (!shortResponse.ok || !shortData.access_token) throw new Error("Instagram authorization code exchange failed.");
+      const tokenData = await exchangeCode(code);
+      const token = String(tokenData.access_token);
+      const facebookUser = await graph("me?fields=id,name", token);
+      const accounts = await graph("me/assigned_instagram_accounts?fields=id,username,account_type,followers_count,media_count&limit=100", token);
+      const available = Array.isArray(accounts.data) ? accounts.data : [];
+      if (!available.length) return redirect("no_instagram_account");
+      const preferred = available.find((account: Record<string, unknown>) => String(account.username ?? "").toLowerCase() === "vora.studio_11");
+      const selected = preferred ?? (available.length === 1 ? available[0] : null);
+      if (!selected) return redirect("multiple_accounts");
 
-      const longUrl = new URL("https://graph.instagram.com/access_token");
-      longUrl.searchParams.set("grant_type", "ig_exchange");
-      longUrl.searchParams.set("client_secret", APP_SECRET);
-      longUrl.searchParams.set("access_token", shortData.access_token);
-      const longResponse = await fetch(longUrl);
-      const longData = await longResponse.json();
-      if (!longResponse.ok || !longData.access_token) throw new Error("Long-lived token exchange failed.");
-
-      const profile = await graph("me?fields=user_id,username,account_type,media_count", longData.access_token);
-      const encrypted = await encryptToken(longData.access_token);
-      const expiresAt = new Date(Date.now() + Number(longData.expires_in ?? 5184000) * 1000).toISOString();
+      const encrypted = await encryptToken(token);
+      const expiresAt = new Date(Date.now() + Number(tokenData.expires_in ?? 315360000) * 1000).toISOString();
       const { error: saveError } = await db.from("instagram_private.connections").upsert({
-        id: true, instagram_user_id: String(profile.user_id ?? longData.user_id),
-        username: profile.username ?? null, account_type: profile.account_type ?? null,
-        media_count: profile.media_count ?? null, followers_count: null,
+        id: true, instagram_user_id: String(selected.id),
+        username: selected.username ?? null, account_type: selected.account_type ?? null,
+        media_count: selected.media_count ?? null, followers_count: selected.followers_count ?? null,
         token_ciphertext: encrypted.ciphertext, token_iv: encrypted.iv,
         token_expires_at: expiresAt,
-        granted_scopes: ["instagram_business_basic", "instagram_business_manage_insights"],
+        granted_scopes: ["instagram_basic", "instagram_manage_insights"],
         updated_at: new Date().toISOString(),
       }, { onConflict: "id" });
       if (saveError) throw saveError;
+      console.log("Instagram Unified Login connected for account:", String(selected.username ?? selected.id), "Meta user:", String(facebookUser.id ?? "unknown"));
       return redirect("connected");
     } catch (error) {
-      console.error("Instagram OAuth callback failed:", error instanceof Error ? error.message : "unknown");
+      console.error("Instagram Unified Login callback failed:", error instanceof Error ? error.message : "unknown");
       return redirect("connection_failed");
     }
   }
 
   try {
-    if (!configured()) return json({ error: "Instagram integration is not configured on the server yet." }, 503, origin);
+    if (!configured()) return json({ error: "Meta Unified Login is not configured on the server yet." }, 503, origin);
     const user = await requireOwner(req);
     const db = admin();
 
@@ -150,14 +154,11 @@ Deno.serve(async (req: Request) => {
         expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
       });
       if (error) throw error;
-      const authUrl = new URL("https://www.instagram.com/oauth/authorize");
-      authUrl.searchParams.set("client_id", APP_ID);
-      authUrl.searchParams.set("redirect_uri", REDIRECT_URI);
-      authUrl.searchParams.set("response_type", "code");
-      authUrl.searchParams.set("scope", "instagram_business_basic,instagram_business_manage_insights");
+      const authUrl = new URL(META_LOGIN_URL);
       authUrl.searchParams.set("state", state);
-      authUrl.searchParams.set("enable_fb_login", "0");
-      authUrl.searchParams.set("force_authentication", "1");
+      authUrl.searchParams.set("redirect_uri", META_REDIRECT_URI);
+      authUrl.searchParams.set("response_type", "code");
+      authUrl.searchParams.set("override_default_response_type", "true");
       return json({ authorization_url: authUrl.toString() }, 200, origin);
     }
 
@@ -182,18 +183,17 @@ Deno.serve(async (req: Request) => {
       if (!connection) return json({ error: "Instagram account is not connected." }, 404, origin);
       let token = await decryptToken(connection.token_ciphertext, connection.token_iv);
       let tokenExpiresAt = new Date(connection.token_expires_at).getTime();
-      if (tokenExpiresAt <= Date.now()) {
-        return json({ error: "Instagram access token expired. Reconnect the account." }, 401, origin);
-      }
-      if (tokenExpiresAt < Date.now() + 10 * 86400000) {
-        const refreshUrl = new URL("https://graph.instagram.com/refresh_access_token");
-        refreshUrl.searchParams.set("grant_type", "ig_refresh_token");
-        refreshUrl.searchParams.set("access_token", token);
+      if (tokenExpiresAt <= Date.now()) return json({ error: "Meta access token expired. Reconnect the account." }, 401, origin);
+      if (tokenExpiresAt < Date.now() + 10 * 86400000 && tokenExpiresAt < Date.now() + 180 * 86400000) {
+        const refreshUrl = new URL(`https://graph.facebook.com/${API_VERSION}/oauth/access_token`);
+        refreshUrl.searchParams.set("grant_type", "fb_exchange_token");
+        refreshUrl.searchParams.set("client_id", META_APP_ID);
+        refreshUrl.searchParams.set("client_secret", META_APP_SECRET);
+        refreshUrl.searchParams.set("set_token_expires_in_60_days", "true");
+        refreshUrl.searchParams.set("fb_exchange_token", token);
         const refreshResponse = await fetch(refreshUrl);
         const refreshData = await refreshResponse.json().catch(() => ({}));
-        if (!refreshResponse.ok || !refreshData.access_token) {
-          return json({ error: "Instagram token refresh failed. Reconnect the account." }, 401, origin);
-        }
+        if (!refreshResponse.ok || !refreshData.access_token) return json({ error: "Meta token refresh failed. Reconnect the account." }, 401, origin);
         token = refreshData.access_token;
         tokenExpiresAt = Date.now() + Number(refreshData.expires_in ?? 5184000) * 1000;
         const encrypted = await encryptToken(token);
@@ -205,7 +205,7 @@ Deno.serve(async (req: Request) => {
       }
       const [accountInsights, mediaPage] = await Promise.all([
         fetchInsights(connection.instagram_user_id, token, ["reach", "profile_views", "total_interactions", "views", "follower_count"]),
-        graph("me/media?fields=id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count&limit=50", token),
+        graph(`${connection.instagram_user_id}/media?fields=id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count&limit=30`, token),
       ]);
       const media = await Promise.all((mediaPage.data ?? []).map(async (item: Record<string, unknown>) => {
         const metricNames = item.media_product_type === "REELS"
@@ -217,8 +217,7 @@ Deno.serve(async (req: Request) => {
       const metrics = Object.fromEntries((accountInsights.data ?? []).map((item: { name: string; values?: { value: number }[] }) => [item.name, item.values?.[0]?.value ?? null]));
       const followers = metrics.follower_count ?? null;
       const { error: updateError } = await db.from("instagram_private.connections").update({
-        followers_count: followers,
-        last_synced_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+        followers_count: followers, last_synced_at: new Date().toISOString(), updated_at: new Date().toISOString(),
       }).eq("id", true);
       if (updateError) throw updateError;
       return json({
