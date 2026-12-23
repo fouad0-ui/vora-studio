@@ -295,15 +295,15 @@ function getVisitDetails(){
  try{if(document.referrer)host=new URL(document.referrer).hostname.toLowerCase().slice(0,255);}catch(e){}
  let source='Direct';
  if(host){
-  if(/(^|\\.)instagram\\.com$/.test(host))source='Instagram';
-  else if(/(^|\\.)facebook\\.com$/.test(host)||/(^|\\.)fb\\.com$/.test(host))source='Facebook';
-  else if(/(^|\\.)tiktok\\.com$/.test(host))source='TikTok';
-  else if(/(^|\\.)youtube\\.com$/.test(host)||/(^|\\.)youtu\\.be$/.test(host))source='YouTube';
-  else if(/(^|\\.)google\\./.test(host))source='Google';
-  else if(/(^|\\.)linkedin\\.com$/.test(host))source='LinkedIn';
-  else if(/(^|\\.)x\\.com$/.test(host)||/(^|\\.)twitter\\.com$/.test(host))source='X';
-  else if(/(^|\\.)whatsapp\\.com$/.test(host)||/(^|\\.)wa\\.me$/.test(host))source='WhatsApp';
-  else if(/(^|\\.)pinterest\\.com$/.test(host))source='Pinterest';
+  if(/(^|\.)instagram\.com$/.test(host))source='Instagram';
+  else if(/(^|\.)facebook\.com$/.test(host)||/(^|\.)fb\.com$/.test(host))source='Facebook';
+  else if(/(^|\.)tiktok\.com$/.test(host))source='TikTok';
+  else if(/(^|\.)youtube\.com$/.test(host)||/(^|\.)youtu\.be$/.test(host))source='YouTube';
+  else if(/(^|\.)google\./.test(host))source='Google';
+  else if(/(^|\.)linkedin\.com$/.test(host))source='LinkedIn';
+  else if(/(^|\.)x\.com$/.test(host)||/(^|\.)twitter\.com$/.test(host))source='X';
+  else if(/(^|\.)whatsapp\.com$/.test(host)||/(^|\.)wa\.me$/.test(host))source='WhatsApp';
+  else if(/(^|\.)pinterest\.com$/.test(host))source='Pinterest';
   else source='Other';
  }
  return {referrerHost:host,sourcePlatform:source,deviceType:device,browserName:browser};
