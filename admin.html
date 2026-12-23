@@ -52,7 +52,13 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
     <div><h3 data-i="trafficSources">مصادر الزيارات</h3><div id="trafficSources" class="muted">—</div></div>
     <div><h3 data-i="devices">الأجهزة والمتصفحات</h3><div id="deviceStats" class="muted">—</div><h3 data-i="browsers" style="margin-top:16px">المتصفحات</h3><div id="browserStats" class="muted">—</div></div>
   </div>
-  <p class="muted small" data-i="analyticsPrivacyNote">تعرض هذه البيانات منصة الإحالة ونوع الجهاز والمتصفح فقط، ولا تكشف اسم حساب الزائر أو هويته الشخصية.</p>
+  <div class="panel" id="instagramPanel" style="margin-top:24px">
+    <div class="row"><div><h2 id="igHeading">إحصائيات Instagram</h2><p id="igDescription" class="muted small">اربط حساب Instagram الاحترافي لعرض الإحصائيات والمنشورات وReels.</p></div><span id="igConnectionState" class="pill">غير متصل</span></div>
+    <div class="actions"><button id="igConnectBtn" type="button">ربط Instagram</button><button id="igSyncBtn" type="button" class="secondary" disabled>تحديث الإحصائيات</button><button id="igDisconnectBtn" type="button" class="danger hidden">قطع الاتصال</button></div>
+    <p id="igStatus" class="status" role="status" aria-live="polite"></p>
+    <div id="igAccountStats" class="grid stats-grid"></div>
+    <h3 id="igMediaHeading" class="hidden">أداء المنشورات وReels</h3><div id="igMediaList"></div>
+  </div>
 </section>
 
 
@@ -131,7 +137,7 @@ async function verifyOwner(){
   ['analytics','reviews','settings','team'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==firstTab));
   loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');
   const jobs=[loadReviews()];
-  if(currentRole==='owner')jobs.push(loadAnalytics(),loadSettings(),loadTeam(),loadServices());
+  if(currentRole==='owner')jobs.push(loadAnalytics(),loadSettings(),loadTeam(),loadServices(),loadInstagramStatus());
   await Promise.all(jobs);
   return true;
 }
@@ -211,7 +217,7 @@ const adminTranslations={
 };
 function tAdmin(key){const lang=document.documentElement.lang||'ar';return adminTranslations[lang]?.[key]||adminTranslations.ar[key]||key;}
 function applyAdminLanguage(lang){const t=adminTranslations[lang]||adminTranslations.ar;document.title=t.pageTitle;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i])el.textContent=t[el.dataset.i];});if(ownerEmail){const roleLabel=currentRole==='owner'?t.ownerRole:currentRole==='admin'?t.adminRole:t.editorRole;$('ownerLabel').textContent=t.verifiedRole+' ('+roleLabel+'): '+ownerEmail;}try{localStorage.setItem('vora-admin-language',lang);}catch(e){}}
-$('adminLanguage').addEventListener('change',async e=>{applyAdminLanguage(e.target.value);if(!dashboard.classList.contains('hidden')){const jobs=[loadReviews()];if(currentRole==='owner')jobs.push(loadAnalytics(),loadTeam(),loadServices());await Promise.all(jobs);}});
+$('adminLanguage').addEventListener('change',async e=>{applyAdminLanguage(e.target.value);if(!dashboard.classList.contains('hidden')){const jobs=[loadReviews()];if(currentRole==='owner')jobs.push(loadAnalytics(),loadTeam(),loadServices(),loadInstagramStatus());await Promise.all(jobs);}});
 try{$('adminLanguage').value=localStorage.getItem('vora-admin-language')||'ar';}catch(e){}
 applyAdminLanguage($('adminLanguage').value);
 
@@ -328,6 +334,69 @@ $('saveSettings').addEventListener('click',async()=>{
   const {error}=await supabase.from('site_settings').upsert({id:1,default_theme:$('theme').value,updated_at:new Date().toISOString()});
   showStatus('settingsStatus',error?tAdmin('settingsFailed'):tAdmin('settingsSaved'),error?'error':'success');
 });
+
+const igTranslations={
+ ar:{heading:'إحصائيات Instagram',description:'اربط حساب Instagram الاحترافي لعرض الإحصائيات والمنشورات وReels.',disconnected:'غير متصل',connected:'متصل',connect:'ربط Instagram',sync:'تحديث الإحصائيات',disconnect:'قطع الاتصال',connecting:'جارٍ فتح تسجيل الدخول الآمن…',loading:'جارٍ جلب إحصائيات Instagram…',notConfigured:'لم تكتمل إعدادات Instagram على الخادم بعد.',connectFailed:'تعذر بدء ربط Instagram.',statusFailed:'تعذر التحقق من حالة اتصال Instagram.',syncFailed:'تعذر تحديث الإحصائيات. تحقق من صلاحيات Instagram أو أعد ربط الحساب.',disconnectConfirm:'هل تريد قطع اتصال Instagram؟',disconnectedMsg:'تم قطع اتصال Instagram.',disconnectFailed:'تعذر قطع الاتصال.',followers:'المتابعون',reach:'الوصول',views:'المشاهدات',interactions:'التفاعلات',profileViews:'زيارات الملف الشخصي',media:'أداء المنشورات وReels',noMedia:'لا توجد منشورات متاحة حالياً.',post:'منشور',reel:'Reel',likes:'الإعجابات',comments:'التعليقات',saved:'مرات الحفظ',shares:'المشاركات',connectedMsg:'تم ربط Instagram بنجاح.',oauthCancelled:'تم إلغاء تسجيل الدخول إلى Instagram.',oauthError:'لم يكتمل ربط Instagram. تحقق من إعدادات Meta ثم أعد المحاولة.',unknown:'غير متاح'},
+ fr:{heading:'Statistiques Instagram',description:'Connectez le compte Instagram professionnel pour afficher les statistiques, publications et Reels.',disconnected:'Non connecté',connected:'Connecté',connect:'Connecter Instagram',sync:'Actualiser les statistiques',disconnect:'Déconnecter',connecting:'Ouverture de la connexion sécurisée…',loading:'Chargement des statistiques Instagram…',notConfigured:'La configuration Instagram du serveur est incomplète.',connectFailed:'Impossible de démarrer la connexion Instagram.',statusFailed:'Impossible de vérifier la connexion Instagram.',syncFailed:'Impossible d’actualiser les statistiques. Vérifiez les autorisations ou reconnectez le compte.',disconnectConfirm:'Déconnecter Instagram ?',disconnectedMsg:'Instagram a été déconnecté.',disconnectFailed:'Impossible de déconnecter Instagram.',followers:'Abonnés',reach:'Couverture',views:'Vues',interactions:'Interactions',profileViews:'Visites du profil',media:'Performances des publications et Reels',noMedia:'Aucune publication disponible.',post:'Publication',reel:'Reel',likes:'J’aime',comments:'Commentaires',saved:'Enregistrements',shares:'Partages',connectedMsg:'Instagram est connecté.',oauthCancelled:'Connexion Instagram annulée.',oauthError:'La connexion Instagram a échoué. Vérifiez Meta et réessayez.',unknown:'Indisponible'},
+ en:{heading:'Instagram analytics',description:'Connect your professional Instagram account to view insights, posts and Reels.',disconnected:'Not connected',connected:'Connected',connect:'Connect Instagram',sync:'Refresh insights',disconnect:'Disconnect',connecting:'Opening secure sign-in…',loading:'Loading Instagram insights…',notConfigured:'Instagram server configuration is incomplete.',connectFailed:'Could not start Instagram connection.',statusFailed:'Could not check Instagram connection status.',syncFailed:'Could not refresh insights. Check Instagram permissions or reconnect.',disconnectConfirm:'Disconnect Instagram?',disconnectedMsg:'Instagram disconnected.',disconnectFailed:'Could not disconnect Instagram.',followers:'Followers',reach:'Reach',views:'Views',interactions:'Interactions',profileViews:'Profile views',media:'Post and Reels performance',noMedia:'No media available yet.',post:'Post',reel:'Reel',likes:'Likes',comments:'Comments',saved:'Saves',shares:'Shares',connectedMsg:'Instagram connected successfully.',oauthCancelled:'Instagram sign-in was cancelled.',oauthError:'Instagram connection did not complete. Check Meta settings and retry.',unknown:'Unavailable'}
+};
+function igT(key){const lang=$('adminLanguage').value||'ar';return igTranslations[lang]?.[key]||igTranslations.en[key]||key;}
+function igStatus(message,type=''){showStatus('igStatus',message,type);}
+function igMetric(label,value){const card=document.createElement('div');card.className='stat-card';const title=document.createElement('span');title.textContent=label;const number=document.createElement('strong');number.textContent=value===null||value===undefined?igT('unknown'):Number(value).toLocaleString();card.append(title,number);return card;}
+async function loadInstagramStatus(){
+ $('igHeading').textContent=igT('heading');$('igDescription').textContent=igT('description');
+ $('igConnectBtn').textContent=igT('connect');$('igSyncBtn').textContent=igT('sync');$('igDisconnectBtn').textContent=igT('disconnect');
+ const {data,error}=await supabase.functions.invoke('instagram-oauth',{body:{action:'status'}});
+ if(error||data?.error){$('igConnectionState').textContent=igT('disconnected');$('igSyncBtn').disabled=true;igStatus(data?.error||igT('statusFailed'),'error');return;}
+ const account=data?.account;
+ $('igConnectionState').textContent=account?igT('connected'):igT('disconnected');
+ $('igConnectBtn').classList.toggle('hidden',Boolean(account));$('igSyncBtn').disabled=!account;$('igDisconnectBtn').classList.toggle('hidden',!account);
+ if(account){$('igDescription').textContent='@'+(account.username||account.instagram_user_id);igStatus('');}
+ const queryStatus=new URLSearchParams(location.search).get('instagram');
+ if(queryStatus==='connected'){igStatus(igT('connectedMsg'),'success');history.replaceState({},'',location.pathname);}
+ else if(queryStatus==='authorization_cancelled'){igStatus(igT('oauthCancelled'),'error');history.replaceState({},'',location.pathname);}
+ else if(queryStatus){igStatus(igT('oauthError'),'error');history.replaceState({},'',location.pathname);}
+}
+$('igConnectBtn').addEventListener('click',async()=>{
+ $('igConnectBtn').disabled=true;igStatus(igT('connecting'));
+ const {data,error}=await supabase.functions.invoke('instagram-oauth',{body:{action:'start'}});
+ $('igConnectBtn').disabled=false;
+ if(error||!data?.authorization_url){igStatus(data?.error||igT('connectFailed'),'error');return;}
+ location.assign(data.authorization_url);
+});
+$('igSyncBtn').addEventListener('click',async()=>{
+ $('igSyncBtn').disabled=true;igStatus(igT('loading'));
+ const {data,error}=await supabase.functions.invoke('instagram-oauth',{body:{action:'sync'}});
+ $('igSyncBtn').disabled=false;
+ if(error||data?.error){igStatus(data?.error||igT('syncFailed'),'error');return;}
+ const m=data.account?.metrics||{};$('igAccountStats').innerHTML='';
+ $('igAccountStats').append(igMetric(igT('followers'),data.account?.followers_count),igMetric(igT('reach'),m.reach),igMetric(igT('views'),m.views),igMetric(igT('interactions'),m.total_interactions),igMetric(igT('profileViews'),m.profile_views));
+ $('igMediaHeading').textContent=igT('media');$('igMediaHeading').classList.remove('hidden');const root=$('igMediaList');root.innerHTML='';
+ const media=data.media||[];
+ if(!media.length){root.textContent=igT('noMedia');}
+ media.forEach(item=>{
+  const box=document.createElement('div');box.className='item';
+  const top=document.createElement('div');top.className='row';
+  const name=document.createElement('strong');name.textContent=item.media_product_type==='REELS'?igT('reel'):igT('post');
+  const date=document.createElement('span');date.className='muted small';date.textContent=item.timestamp?new Date(item.timestamp).toLocaleDateString():'';top.append(name,date);box.append(top);
+  const caption=document.createElement('p');caption.className='muted small';caption.textContent=String(item.caption||'').slice(0,180);box.append(caption);
+  const values={likes:item.like_count,comments:item.comments_count};(item.insights||[]).forEach(x=>{values[x.name]=x.values?.[0]?.value??null;});
+  const stats=document.createElement('p');stats.className='small';stats.textContent=[igT('likes')+': '+(values.likes??'—'),igT('comments')+': '+(values.comments??'—'),igT('reach')+': '+(values.reach??'—'),igT('views')+': '+(values.views??'—'),igT('saved')+': '+(values.saved??'—'),igT('shares')+': '+(values.shares??'—')].join(' · ');box.append(stats);
+  if(item.permalink){const link=document.createElement('a');link.href=item.permalink;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Instagram';box.append(link);}
+  root.append(box);
+ });
+ igStatus('');
+});
+$('igDisconnectBtn').addEventListener('click',async()=>{
+ if(!confirm(igT('disconnectConfirm')))return;
+ $('igDisconnectBtn').disabled=true;
+ const {data,error}=await supabase.functions.invoke('instagram-oauth',{body:{action:'disconnect'}});
+ $('igDisconnectBtn').disabled=false;
+ if(error||data?.error){igStatus(data?.error||igT('disconnectFailed'),'error');return;}
+ $('igAccountStats').innerHTML='';$('igMediaList').innerHTML='';$('igMediaHeading').classList.add('hidden');
+ igStatus(igT('disconnectedMsg'),'success');await loadInstagramStatus();
+});
+
 await verifyOwner();
 </script>
 </body>
