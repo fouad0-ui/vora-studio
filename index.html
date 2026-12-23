@@ -144,23 +144,7 @@ footer a{color:var(--accent);text-decoration:none}
     <h2 data-i="servicesTitle">خدماتنا</h2>
     <p data-i="servicesDesc">حلول رقمية مصممة لتطوير حضور أعمالك.</p>
   </div>
-  <div class="grid">
-    <article class="card">
-      <div class="number">01</div>
-      <h3 data-i="s1">تصميم المواقع</h3>
-      <p data-i="sd1">مواقع احترافية ومتجاوبة تعكس هوية نشاطك التجاري.</p>
-    </article>
-    <article class="card">
-      <div class="number">02</div>
-      <h3 data-i="s2">الحضور الرقمي</h3>
-      <p data-i="sd2">تحسين طريقة تقديم علامتك التجارية عبر الإنترنت.</p>
-    </article>
-    <article class="card">
-      <div class="number">03</div>
-      <h3 data-i="s3">تجربة المستخدم</h3>
-      <p data-i="sd3">واجهات واضحة وسهلة الاستخدام على مختلف الأجهزة.</p>
-    </article>
-  </div>
+  <div class="grid" id="publicServices" aria-live="polite"></div>
 </section>
 
 
@@ -423,7 +407,7 @@ async function loadServices(){
  (data||[]).forEach((service,index)=>{
   const current=lang(),title=service['title_'+current]||service.title_ar||service.title_en||'',description=service['description_'+current]||service.description_ar||service.description_en||'';
   const card=document.createElement('article');card.className='card';card.dataset.dynamicService='true';
-  addText(card,'div',String(index+4).padStart(2,'0'),'number');addText(card,'h3',title);addText(card,'p',description);root.append(card);
+  addText(card,'div',String(index+1).padStart(2,'0'),'number');addText(card,'h3',title);addText(card,'p',description);root.append(card);
  });
 }
 
