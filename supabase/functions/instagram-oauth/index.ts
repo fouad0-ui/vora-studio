@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
 
   const url = new URL(req.url);
   const action = url.searchParams.get("action") ?? (req.method === "POST" ? (await req.json().catch(() => ({}))).action : "");
-  if (action === "callback" && req.method === "GET") {
+  if (req.method === "GET" && (action === "callback" || url.searchParams.has("code") || url.searchParams.has("error"))) {
     if (!configured()) return redirect("configuration_required");
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
