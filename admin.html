@@ -46,20 +46,6 @@ input,textarea,select{width:100%;background:#ffffff;color:var(--text);border:1px
   <section id="dashboard" class="hidden">
     <div class="panel top"><div><h1 data-i="dashboardTitle">إدارة VORA Studio</h1><p id="ownerLabel" class="muted small"></p></div><div class="row"><select id="adminLanguage" aria-label="لغة لوحة التحكم" style="width:auto"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button id="logoutBtn" class="secondary" data-i="logout">تسجيل الخروج</button></div></div>
 
-    <section id="changePasswordPanel" class="panel">
-      <h2 data-i="changePasswordTitle">تغيير كلمة مرور لوحة الإدارة</h2>
-      <p class="muted small" data-i="changePasswordNote">أدخل كلمة المرور الحالية ثم اختر كلمة مرور جديدة.</p>
-      <form id="changePasswordForm">
-        <label for="currentAdminPassword" data-i="currentPasswordLabel">كلمة المرور الحالية</label>
-        <input id="currentAdminPassword" type="password" autocomplete="current-password" required>
-        <label for="newAdminPassword" data-i="newPasswordLabel">كلمة المرور الجديدة</label>
-        <input id="newAdminPassword" type="password" minlength="8" autocomplete="new-password" required>
-        <label for="confirmAdminPassword" data-i="confirmPasswordLabel">تأكيد كلمة المرور الجديدة</label>
-        <input id="confirmAdminPassword" type="password" minlength="8" autocomplete="new-password" required>
-        <div class="actions"><button id="changePasswordBtn" type="submit" data-i="changePasswordButton">تغيير كلمة المرور</button></div>
-      </form>
-      <p id="changePasswordStatus" class="status" role="status" aria-live="polite"></p>
-    </section>
     <div class="panel tabs">
   <button id="analyticsTabBtn" class="active" data-tab="analytics" data-i="analyticsTab">الإحصائيات</button>
   <button data-tab="reviews" data-i="reviewsTab">التقييمات</button>
@@ -209,21 +195,6 @@ $('setPasswordForm').addEventListener('submit',async e=>{
  if(error){showStatus('passwordSetupStatus',tAdmin('passwordSaveFailed'),'error');return;}
  $('setPasswordForm').reset();showStatus('passwordSetupStatus',tAdmin('passwordSaved'),'success');
  await verifyOwner();
-});
-$('changePasswordForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const currentPassword=$('currentAdminPassword').value;
- const newPassword=$('newAdminPassword').value;
- if(newPassword.length<8){showStatus('changePasswordStatus',tAdmin('passwordTooShort'),'error');return;}
- if(newPassword!==$('confirmAdminPassword').value){showStatus('changePasswordStatus',tAdmin('passwordMismatch'),'error');return;}
- if(newPassword===currentPassword){showStatus('changePasswordStatus',tAdmin('changePasswordFailed'),'error');return;}
- const btn=$('changePasswordBtn');btn.disabled=true;showStatus('changePasswordStatus',tAdmin('savingPassword'));
- const {error:checkError}=await supabase.auth.signInWithPassword({email:ownerEmail,password:currentPassword});
- if(checkError){btn.disabled=false;showStatus('changePasswordStatus',tAdmin('currentPasswordWrong'),'error');return;}
- const {error:updateError}=await supabase.auth.updateUser({password:newPassword});
- btn.disabled=false;
- if(updateError){showStatus('changePasswordStatus',tAdmin('changePasswordFailed'),'error');return;}
- $('changePasswordForm').reset();showStatus('changePasswordStatus',tAdmin('changePasswordSuccess'),'success');
 });
 $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');showStatus('loginStatus',tAdmin('loggedOut'),'success');});
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');}});
