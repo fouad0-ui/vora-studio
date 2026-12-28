@@ -42,6 +42,7 @@ header{
 nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--accent)}
+nav a.pricing-nav{color:var(--accent);font-weight:bold;border:1px solid var(--border);padding:4px 10px;border-radius:6px}
 select{
   background:var(--surface);color:var(--text);border:1px solid var(--border);
   padding:9px;border-radius:6px;
@@ -119,6 +120,7 @@ footer a{color:var(--accent);text-decoration:none}
   <nav>
     <a href="#home" data-i="home">الرئيسية</a>
     <a href="#services" data-i="services">خدماتنا</a>
+    <a href="./pricing.html" class="pricing-nav" data-i="pricing"><span aria-hidden="true">◆</span> الأسعار</a>
     <a href="#reviews" data-i="reviews">التقييمات</a>
     <a href="#contact" data-i="contact">تواصل معنا</a>
   </nav>
@@ -202,7 +204,7 @@ footer a{color:var(--accent);text-decoration:none}
 <script>
 const translations = {
 ar:{
-home:"الرئيسية",services:"خدماتنا",reviews:"التقييمات",contact:"تواصل معنا",analyticsNotice:"تستخدم إحصائيات الزيارات معرّفاً عشوائياً محفوظاً في متصفحك، ولا تتضمن اسمك أو بريدك الإلكتروني.",
+home:"الرئيسية",services:"خدماتنا",pricing:"الأسعار",reviews:"التقييمات",contact:"تواصل معنا",analyticsNotice:"تستخدم إحصائيات الزيارات معرّفاً عشوائياً محفوظاً في متصفحك، ولا تتضمن اسمك أو بريدك الإلكتروني.",
 headline:"حضورك الرقمي،<br>مصمم ليترك انطباعاً.",
 subtitle:"نصمم تجارب رقمية احترافية تساعد علامتك التجارية على الظهور بصورة مميزة وبناء الثقة مع عملائك.",
 discover:"اكتشف خدماتنا",servicesTitle:"خدماتنا",servicesDesc:"حلول رقمية مصممة لتطوير حضور أعمالك.",
@@ -214,7 +216,7 @@ shareTitle:"شاركنا تجربتك",shareDesc:"يمكنك تقديم شهاد
 submit:"إرسال الشهادة",nameLabel:"الاسم",reviewLanguageLabel:"لغة التقييم",ratingLabel:"التقييم",reviewTextLabel:"نص التقييم",contactTitle:"لنعمل معاً",contactDesc:"هل تريد تطوير حضور نشاطك التجاري على الإنترنت؟"
 },
 fr:{
-home:"Accueil",services:"Services",reviews:"Avis",contact:"Contact",analyticsNotice:"Les statistiques de visites utilisent un identifiant aléatoire enregistré dans votre navigateur et ne contiennent ni votre nom ni votre adresse e-mail.",
+home:"Accueil",services:"Services",pricing:"Tarifs",reviews:"Avis",contact:"Contact",analyticsNotice:"Les statistiques de visites utilisent un identifiant aléatoire enregistré dans votre navigateur et ne contiennent ni votre nom ni votre adresse e-mail.",
 headline:"Votre présence numérique,<br>conçue pour impressionner.",
 subtitle:"Nous créons des expériences numériques professionnelles pour valoriser votre marque et renforcer la confiance de vos clients.",
 discover:"Découvrir nos services",servicesTitle:"Nos services",servicesDesc:"Des solutions numériques pour développer votre activité.",
@@ -226,7 +228,7 @@ shareTitle:"Partagez votre expérience",shareDesc:"Rédigez votre avis dans votr
 submit:"Envoyer l'avis",nameLabel:"Nom",reviewLanguageLabel:"Langue de l’avis",ratingLabel:"Note",reviewTextLabel:"Votre avis",contactTitle:"Travaillons ensemble",contactDesc:"Vous souhaitez développer votre présence en ligne ?"
 },
 en:{
-home:"Home",services:"Services",reviews:"Reviews",contact:"Contact",analyticsNotice:"Visit statistics use a random identifier stored in your browser and do not include your name or email address.",
+home:"Home",services:"Services",pricing:"Pricing",reviews:"Reviews",contact:"Contact",analyticsNotice:"Visit statistics use a random identifier stored in your browser and do not include your name or email address.",
 headline:"Digital Presence,<br>Designed to Impress.",
 subtitle:"We create professional digital experiences that elevate your brand and build trust with your customers.",
 discover:"Explore our services",servicesTitle:"Our Services",servicesDesc:"Digital solutions designed to grow your business.",
