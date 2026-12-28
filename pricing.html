@@ -71,7 +71,7 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="grid">
     <article class="card">
       <h2 data-i="introTitle">موقع تعريفي</h2>
-      <div class="price" data-i="introPrice">20,000 – 40,000 دج</div>
+      <div class="price" id="priceIntro" data-i="introPrice">20,000 – 40,000 دج</div>
       <p data-i="introDesc">موقع أنيق يعرّف بنشاطك ويمنح عملاءك طريقة واضحة للتعرف عليك والتواصل معك.</p>
       <ul>
         <li data-i="introF1">تصميم متجاوب مع الهاتف والكمبيوتر.</li>
@@ -85,7 +85,7 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
     <article class="card">
       <h2 data-i="companyTitle">موقع شركة</h2>
-      <div class="price" data-i="companyPrice">30,000 – 60,000 دج</div>
+      <div class="price" id="priceCompany" data-i="companyPrice">30,000 – 60,000 دج</div>
       <p data-i="companyDesc">حضور رقمي أكثر شمولاً لعرض الشركة وأقسامها وخدماتها بصورة منظمة.</p>
       <ul>
         <li data-i="companyF1">تصميم متجاوب ومتناسق مع هوية الشركة.</li>
@@ -99,7 +99,7 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
     <article class="card">
       <h2 data-i="catalogTitle">كتالوج منتجات</h2>
-      <div class="price" data-i="catalogPrice">45,000 – 75,000 دج</div>
+      <div class="price" id="priceCatalog" data-i="catalogPrice">45,000 – 75,000 دج</div>
       <p data-i="catalogDesc">اعرض منتجاتك بطريقة مرتبة تساعد الزائر على اكتشافها والاستفسار عنها.</p>
       <ul>
         <li data-i="catalogF1">عرض المنتجات مع الصور والأسعار والتفاصيل.</li>
@@ -113,7 +113,7 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
     <article class="card">
       <h2 data-i="storeTitle">متجر إلكتروني</h2>
-      <div class="price" data-i="storePrice">80,000 – 200,000 دج أو أكثر</div>
+      <div class="price" id="priceStore" data-i="storePrice">80,000 – 200,000 دج أو أكثر</div>
       <p data-i="storeDesc">متجر يتيح للعملاء تصفح المنتجات وإرسال طلباتهم عبر الإنترنت.</p>
       <ul>
         <li data-i="storeF1">كتالوج منتجات وتصنيفات وصفحات للمنتجات.</li>
@@ -127,7 +127,7 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
     <article class="card">
       <h2 data-i="customTitle">موقع مخصص</h2>
-      <div class="price" data-i="customPrice">حسب المتطلبات</div>
+      <div class="price" id="priceCustom" data-i="customPrice">حسب المتطلبات</div>
       <p data-i="customDesc">حل رقمي يُبنى حول فكرة أو آلية عمل خاصة لا تغطيها الباقات السابقة.</p>
       <ul>
         <li data-i="customF1">تحليل احتياجات المشروع.</li>
@@ -162,6 +162,30 @@ function applyTheme(theme,save=true){const light=theme==="light";const s=documen
 let initial="dark";try{initial=localStorage.getItem("vora-theme")==="light"?"light":"dark"}catch(e){}applyTheme(initial,false);
 document.getElementById("themeToggle").addEventListener("click",()=>applyTheme(document.getElementById("themeToggle").dataset.theme==="light"?"dark":"light"));
 document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://yfqngzqmyvtiphgylecu.supabase.co','sb_publishable_Rxa6q7UUMhDZSPkgZO9cuA_oD1-JNfT');
+const locale=()=>document.documentElement.lang==='ar'?'en-US':document.documentElement.lang==='fr'?'fr-FR':'en-US';
+const format=n=>new Intl.NumberFormat(locale(),{maximumFractionDigits:0}).format(Number(n));
+function showPrices(pricing){
+ if(!pricing)return;
+ const currency=document.documentElement.lang==='ar'?'دج':'DZD';
+ const range=(min,max)=>format(min)+' – '+format(max)+' '+currency;
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set('priceIntro',range(pricing.intro_min,pricing.intro_max));
+ set('priceCompany',range(pricing.company_min,pricing.company_max));
+ set('priceCatalog',range(pricing.catalog_min,pricing.catalog_max));
+ set('priceStore',range(pricing.store_min,pricing.store_max)+(document.documentElement.lang==='ar'?' أو أكثر':' or more'));
+ set('priceCustom',pricing.custom_label||'حسب المتطلبات');
+}
+async function loadPublicPricing(){
+ const {data,error}=await supabase.from('site_settings').select('site_config').eq('id',1).maybeSingle();
+ if(error){console.warn('Could not load VORA pricing settings.');return;}
+ showPrices(data?.site_config?.pricing);
+}
+await loadPublicPricing();
+document.getElementById('language').addEventListener('change',loadPublicPricing);
 </script>
 </body>
 </html>
