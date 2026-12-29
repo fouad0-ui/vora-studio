@@ -407,7 +407,7 @@ async function loadSettings(){
 }
 $('saveSettings').addEventListener('click',async()=>{
   if(currentRole!=='owner')return;
-  const {error}=await supabase.from('site_settings').upsert({id:1,default_theme:$('theme').value,updated_at:new Date().toISOString()});
+  const {error}=await supabase.from('site_settings').update({default_theme:$('theme').value,updated_at:new Date().toISOString()}).eq('id',1);
   showStatus('settingsStatus',error?tAdmin('settingsFailed'):tAdmin('settingsSaved'),error?'error':'success');
 });
 $('pricingForm').addEventListener('submit',async e=>{
