@@ -48,6 +48,7 @@ select{
   padding:9px;border-radius:6px;
 }
 section{padding:90px 8%;scroll-margin-top:80px}
+.sector-art{width:76px;height:76px;display:grid;place-items:center;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,#176bff22,#922bff22);border:1px solid var(--border)}.sector-art svg{width:42px;height:42px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .demo-preview{height:150px;border:1px solid var(--border);border-radius:7px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,#10234e,#241044);color:#fff;font-size:20px;font-weight:bold}.demo-preview.clinic{background:linear-gradient(135deg,#0b6d74,#0d2440)}.demo-preview.cafe{background:linear-gradient(135deg,#6b3c20,#24170f)}.demo-preview.shop{background:linear-gradient(135deg,#44217b,#101b3d)}.demo-label{display:inline-block;color:var(--accent);font-size:12px;font-weight:bold;margin-bottom:8px}.demo-link{display:inline-block;margin-top:15px;color:var(--accent);font-weight:bold;text-decoration:none}.steps{counter-reset:step}.step-card{position:relative;padding-top:48px}.step-card:before{counter-increment:step;content:counter(step);position:absolute;top:18px;inset-inline-start:28px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--button-bg);color:white;font-weight:bold}.faq-list{display:grid;gap:12px}.faq-list details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px 20px}.faq-list summary{cursor:pointer;font-weight:bold;color:var(--text)}.faq-list details p{margin-top:10px}.launch-strip{margin:0 8%;padding:22px;border:1px solid var(--border);border-radius:10px;text-align:center;background:linear-gradient(110deg,#176bff18,#922bff18)}.launch-strip strong{color:var(--text);font-size:20px}.launch-strip p{margin-top:5px}
 .hero{
   min-height:570px;display:flex;flex-direction:column;
@@ -171,12 +172,12 @@ footer a{color:var(--accent);text-decoration:none}
 <section id="sectors">
   <div class="section-intro"><div class="eyebrow">BUSINESSES WE SERVE</div><h2>القطاعات التي نخدمها</h2><p>نصمم المواقع وفق طبيعة النشاط وأهدافه، ولا نحصر خدماتنا في قطاع واحد.</p></div>
   <div class="grid">
-    <article class="card"><h3>العيادات ومراكز التجميل</h3><p>عرض الخدمات والمواعيد ومعلومات التواصل.</p></article>
-    <article class="card"><h3>المطاعم والمقاهي</h3><p>عرض القائمة والصور والموقع وطرق الطلب.</p></article>
-    <article class="card"><h3>المحلات والمتاجر</h3><p>عرض المنتجات والأسعار والتفاصيل.</p></article>
-    <article class="card"><h3>الشركات والمؤسسات</h3><p>تقديم الشركة وخدماتها وأقسامها.</p></article>
-    <article class="card"><h3>النوادي الرياضية</h3><p>عرض البرامج والاشتراكات ومعلومات النادي.</p></article>
-    <article class="card"><h3>أنشطة أخرى</h3><p>حلول مخصصة حسب طبيعة المشروع واحتياجاته.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7v34M7 24h34"/><circle cx="24" cy="24" r="19"/></svg></div><h3>العيادات ومراكز التجميل</h3><p>عرض الخدمات والمواعيد ومعلومات التواصل.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 18h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9V18Z"/><path d="M34 21h4a5 5 0 0 1 0 10h-4M15 9c-2 3 2 3 0 6M24 9c-2 3 2 3 0 6"/></svg></div><h3>المطاعم والمقاهي</h3><p>عرض القائمة والصور والموقع وطرق الطلب.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 18h30l-3 23H12L9 18Z"/><path d="M17 19v-5a7 7 0 0 1 14 0v5"/></svg></div><h3>المحلات والمتاجر</h3><p>عرض المنتجات والأسعار والتفاصيل.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="33" rx="3"/><path d="M16 16h5M27 16h5M16 24h5M27 24h5M20 41V32h8v9"/></svg></div><h3>الشركات والمؤسسات</h3><p>تقديم الشركة وخدماتها وأقسامها.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 19v10M11 15v18M37 15v18M43 19v10M11 24h26"/></svg></div><h3>النوادي الرياضية</h3><p>عرض البرامج والاشتراكات ومعلومات النادي.</p></article>
+    <article class="card"><div class="sector-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 5.7 11.5L42 18.3l-9 8.8 2.1 12.4L24 33.6 12.9 39.5 15 27.1l-9-8.8 12.3-1.8L24 5Z"/></svg></div><h3>أنشطة أخرى</h3><p>حلول مخصصة حسب طبيعة المشروع واحتياجاته.</p></article>
   </div>
 </section>
 <section id="process">
