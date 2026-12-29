@@ -396,7 +396,7 @@ async function loadSettings(){
   if(error||!data)return;
   $('theme').value=data.default_theme;
   const p=data.site_config?.pricing||{};
-  const defaults={intro_min:20000,intro_max:40000,company_min:30000,company_max:60000,catalog_min:45000,catalog_max:75000,store_min:80000,store_max:200000,custom_label:'حسب المتطلبات'};
+  const defaults={intro_min:20000,intro_max:40000,company_min:30000,company_max:60000,catalog_min:35000,catalog_max:75000,store_min:80000,store_max:200000,custom_label:'حسب المتطلبات'};
   const values={...defaults,...p};
   $('priceIntroMin').value=values.intro_min;$('priceIntroMax').value=values.intro_max;
   $('priceCompanyMin').value=values.company_min;$('priceCompanyMax').value=values.company_max;
