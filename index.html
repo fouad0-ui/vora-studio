@@ -48,6 +48,7 @@ select{
   padding:9px;border-radius:6px;
 }
 section{padding:90px 8%;scroll-margin-top:80px}
+.demo-preview{height:150px;border:1px solid var(--border);border-radius:7px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,#10234e,#241044);color:#fff;font-size:20px;font-weight:bold}.demo-preview.clinic{background:linear-gradient(135deg,#0b6d74,#0d2440)}.demo-preview.cafe{background:linear-gradient(135deg,#6b3c20,#24170f)}.demo-preview.shop{background:linear-gradient(135deg,#44217b,#101b3d)}.demo-label{display:inline-block;color:var(--accent);font-size:12px;font-weight:bold;margin-bottom:8px}.demo-link{display:inline-block;margin-top:15px;color:var(--accent);font-weight:bold;text-decoration:none}.steps{counter-reset:step}.step-card{position:relative;padding-top:48px}.step-card:before{counter-increment:step;content:counter(step);position:absolute;top:18px;inset-inline-start:28px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--button-bg);color:white;font-weight:bold}.faq-list{display:grid;gap:12px}.faq-list details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:17px 20px}.faq-list summary{cursor:pointer;font-weight:bold;color:var(--text)}.faq-list details p{margin-top:10px}.launch-strip{margin:0 8%;padding:22px;border:1px solid var(--border);border-radius:10px;text-align:center;background:linear-gradient(110deg,#176bff18,#922bff18)}.launch-strip strong{color:var(--text);font-size:20px}.launch-strip p{margin-top:5px}
 .hero{
   min-height:570px;display:flex;flex-direction:column;
   justify-content:center;align-items:center;text-align:center;
@@ -137,9 +138,9 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="eyebrow">VORA STUDIO</div>
   <h1 data-i="headline">حضورك الرقمي،<br>مصمم ليترك انطباعاً.</h1>
   <p data-i="subtitle">نصمم تجارب رقمية احترافية تساعد علامتك التجارية على الظهور بصورة مميزة وبناء الثقة مع عملائك.</p>
-  <a class="btn" href="#services" data-i="discover">اكتشف خدماتنا</a>
+  <a class="btn" href="./pricing.html" data-i="discover">اكتشف خدماتنا</a>
 </section>
-
+<div class="launch-strip"><strong>عرض إطلاق محدود: خصم 20% لأول 5 طلبات فقط</strong><p>السعر المخفّض ظاهر في صفحة الأسعار. لا نعرض عدد الطلبات المتبقية.</p><a class="btn" href="./pricing.html">اكتشف العرض</a></div>
 <section id="services">
   <div class="section-intro">
     <div class="eyebrow">WHAT WE DO</div>
@@ -149,6 +150,59 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="grid" id="publicServices" aria-live="polite"></div>
 </section>
 
+<section id="demos">
+  <div class="section-intro"><div class="eyebrow">SELECTED CONCEPTS</div><h2>نماذج تجريبية</h2><p>تصاميم توضيحية لقطاعات مختلفة. هذه نماذج تجريبية من VORA Studio وليست مواقع لعملاء حقيقيين.</p></div>
+  <div class="grid">
+    <article class="card"><div class="demo-preview clinic">عيادة نبض</div><span class="demo-label">نموذج تجريبي</span><h3>موقع عيادة</h3><p>تصميم لعرض الخدمات الطبية ومعلومات العيادة وطرق التواصل.</p><a class="demo-link" href="./demo-clinic.html">معاينة النموذج</a></article>
+    <article class="card"><div class="demo-preview cafe">مذاق</div><span class="demo-label">نموذج تجريبي</span><h3>موقع مطعم ومقهى</h3><p>واجهة لعرض القائمة والأجواء والموقع ووسائل الطلب.</p><a class="demo-link" href="./demo-cafe.html">معاينة النموذج</a></article>
+    <article class="card"><div class="demo-preview shop">NOVA STORE</div><span class="demo-label">نموذج تجريبي</span><h3>متجر منتجات</h3><p>تصميم كتالوج يعرض المنتجات وفئاتها وتفاصيلها بصورة منظمة.</p><a class="demo-link" href="./demo-shop.html">معاينة النموذج</a></article>
+  </div>
+</section>
+<section id="why">
+  <div class="section-intro"><div class="eyebrow">WHY VORA</div><h2>لماذا تختار VORA Studio؟</h2><p>نعمل على تقديم موقع واضح يخدم نشاطك ويمنح زوارك تجربة مريحة.</p></div>
+  <div class="grid">
+    <article class="card"><h3>متوافق مع جميع الأجهزة</h3><p>تصميم متجاوب للهواتف والحواسيب والأجهزة اللوحية.</p></article>
+    <article class="card"><h3>دعم تعدد اللغات</h3><p>إمكانية تقديم محتوى الموقع بالعربية والفرنسية والإنجليزية حسب الاتفاق.</p></article>
+    <article class="card"><h3>اتفاق واضح</h3><p>نحدد المتطلبات والمحتوى والسعر والمدة قبل بدء التنفيذ.</p></article>
+    <article class="card"><h3>معاينة قبل التسليم</h3><p>تستلم رابطاً لمعاينة الموقع قبل دفع المبلغ المتبقي وتسلم صلاحيات الإدارة.</p></article>
+    <article class="card"><h3>متابعة اختيارية</h3><p>يمكن الاتفاق على صيانة وتحديثات شهرية حسب احتياجات الموقع.</p></article>
+  </div>
+</section>
+<section id="sectors">
+  <div class="section-intro"><div class="eyebrow">BUSINESSES WE SERVE</div><h2>القطاعات التي نخدمها</h2><p>نصمم المواقع وفق طبيعة النشاط وأهدافه، ولا نحصر خدماتنا في قطاع واحد.</p></div>
+  <div class="grid">
+    <article class="card"><h3>العيادات ومراكز التجميل</h3><p>عرض الخدمات والمواعيد ومعلومات التواصل.</p></article>
+    <article class="card"><h3>المطاعم والمقاهي</h3><p>عرض القائمة والصور والموقع وطرق الطلب.</p></article>
+    <article class="card"><h3>المحلات والمتاجر</h3><p>عرض المنتجات والأسعار والتفاصيل.</p></article>
+    <article class="card"><h3>الشركات والمؤسسات</h3><p>تقديم الشركة وخدماتها وأقسامها.</p></article>
+    <article class="card"><h3>النوادي الرياضية</h3><p>عرض البرامج والاشتراكات ومعلومات النادي.</p></article>
+    <article class="card"><h3>أنشطة أخرى</h3><p>حلول مخصصة حسب طبيعة المشروع واحتياجاته.</p></article>
+  </div>
+</section>
+<section id="process">
+  <div class="section-intro"><div class="eyebrow">HOW WE WORK</div><h2>كيف نعمل؟</h2><p>خطوات واضحة من أول تواصل إلى استلام الموقع.</p></div>
+  <div class="grid steps">
+    <article class="card step-card"><h3>التواصل</h3><p>ترسل طلبك عبر Instagram وتشرح لنا فكرة مشروعك.</p></article>
+    <article class="card step-card"><h3>فهم الاحتياجات</h3><p>نناقش المطلوب ونحدد نطاق العمل والمحتوى.</p></article>
+    <article class="card step-card"><h3>الاتفاق</h3><p>نثبت السعر والمدة والتفاصيل قبل بدء العمل.</p></article>
+    <article class="card step-card"><h3>بدء التنفيذ</h3><p>يبدأ العمل بعد دفع عربون 50% واستلام المواد اللازمة.</p></article>
+    <article class="card step-card"><h3>المعاينة</h3><p>نرسل لك رابط الموقع لتجربته كزائر ومراجعته.</p></article>
+    <article class="card step-card"><h3>التسليم</h3><p>بعد دفع المبلغ المتبقي، نسلّمك صلاحيات الإدارة المتفق عليها.</p></article>
+  </div>
+</section>
+<section id="faq">
+  <div class="section-intro"><div class="eyebrow">FAQ</div><h2>الأسئلة الشائعة</h2><p>إجابات مختصرة عن أهم ما قد ترغب في معرفته قبل الطلب.</p></div>
+  <div class="faq-list">
+    <details><summary>كم تستغرق مدة إنجاز الموقع؟</summary><p>من 5 إلى 9 أيام عمل للمواقع البسيطة والمتوسطة، ومن 10 إلى 15 يوم عمل للمواقع الكبيرة والمعقدة، بعد استلام العربون وكامل المتطلبات.</p></details>
+    <details><summary>كيف يتم الدفع؟</summary><p>50% عربون قبل بدء العمل، و50% بعد معاينة الموقع وقبل تسليم صلاحيات الإدارة.</p></details>
+    <details><summary>هل الاستضافة مشمولة؟</summary><p>نعم، نوفر استضافة مجانية ورابطاً فرعياً مجانياً. النطاق الخاص والخدمات المدفوعة الإضافية ليست ضمن الباقة.</p></details>
+    <details><summary>هل يمكنني رؤية الموقع قبل إكمال الدفع؟</summary><p>نعم، نرسل رابطاً لمعاينة الموقع وتجربته كزائر. تُسلّم صلاحيات لوحة التحكم بعد دفع المبلغ كاملاً.</p></details>
+    <details><summary>هل الصيانة إجبارية؟</summary><p>لا، الصيانة اختيارية وباشتراك منفصل. أما الأخطاء الناتجة عن تنفيذنا فنصلحها دون رسوم.</p></details>
+    <details><summary>هل يمكن طلب موقع خارج الباقات؟</summary><p>نعم، يمكنك طلب عرض سعر مخصص بعد مناقشة الفكرة والخصائص المطلوبة.</p></details>
+    <details><summary>ما شروط عرض الإطلاق؟</summary><p>خصم 20% لأول 5 طلبات مؤكدة فقط. لا نعرض عدد الطلبات المتبقية، وينتهي العرض بعد تأكيد الطلب الخامس.</p></details>
+    <details><summary>هل معلوماتي آمنة؟</summary><p>نتعامل مع معلومات المشروع بسرية ولا نشاركها مع أطراف أخرى دون إذنك، إلا إذا أوجب القانون ذلك.</p></details>
+  </div>
+</section>
 
 <section id="reviews">
   <div class="section-intro">
