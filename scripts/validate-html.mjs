@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const files = ["index.html", "pricing.html", "admin.html", "demo-clinic.html", "demo-cafe.html", "demo-shop.html"];
+const files = ["index.html", "pricing.html", "admin.html", "demo-clinic.html", "demo-cafe.html", "demo-shop.html", "demo-gym.html"];
 for (const path of files) {
   const html = readFileSync(path, "utf8");
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
